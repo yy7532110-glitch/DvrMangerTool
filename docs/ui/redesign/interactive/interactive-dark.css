@@ -1,0 +1,1385 @@
+/* Dark "Midnight Glass" theme for the interactive prototype.
+   Everything is scoped so removing .theme-dark from <html> restores the light version. */
+
+html.theme-dark {
+  color-scheme: dark;
+  --bg: #060b16;
+  --appbar-bg: rgba(8, 14, 28, 0.5);
+  --sidebar-bg: rgba(8, 14, 28, 0.42);
+  --workspace-bar-bg: rgba(8, 14, 28, 0.44);
+  --toolbar-bg: rgba(8, 14, 28, 0.48);
+  --footer-bg: transparent;
+  --selection-bar-bg: rgba(255, 255, 255, 0.035);
+
+  --surface: rgba(15, 25, 48, 0.55);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --surface-3: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(5, 12, 26, 0.52);
+  --seg-bg: rgba(5, 12, 26, 0.4);
+  --table-head-bg: rgba(255, 255, 255, 0.04);
+  --row-selected-bg: rgba(80, 151, 255, 0.14);
+  --border: rgba(166, 201, 255, 0.14);
+  --border-strong: rgba(173, 209, 255, 0.24);
+  --border-soft: rgba(166, 201, 255, 0.08);
+
+  --text-1: #eef5ff;
+  --text-2: #b8c9e2;
+  --text-3: #8ea3c0;
+
+  --accent: #7cbdff;
+  --accent-hover: #a1d4ff;
+  --accent-soft: rgba(91, 165, 255, 0.17);
+  --accent-border: rgba(130, 190, 255, 0.35);
+  --text-on-accent: #ffffff;
+  --accent-shadow: 0 8px 24px rgba(15, 86, 205, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --success: #64e2b4;
+  --success-soft: rgba(78, 219, 169, 0.16);
+  --warning: #ffd17d;
+  --warning-soft: rgba(255, 190, 98, 0.16);
+  --danger: #ff97a3;
+  --danger-soft: rgba(255, 112, 125, 0.15);
+
+  --chip-bg: rgba(255, 255, 255, 0.07);
+  --button-bg: rgba(255, 255, 255, 0.08);
+  --seg-active-bg: rgba(97, 161, 255, 0.28);
+  --seg-active-fg: #eaf5ff;
+  --seg-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --nav-fg: #98abc8;
+  --nav-active-color: #f3f8ff;
+  --nav-active-bg: rgba(109, 168, 255, 0.22);
+  --nav-indicator: transparent;
+
+  --item-selected-bg: rgba(84, 153, 255, 0.17);
+  --item-selected-border: rgba(136, 190, 255, 0.34);
+  --item-selected-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.035) inset;
+  --cal-selected-shadow: 0 8px 18px rgba(12, 93, 219, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+
+  --ch-1: #76bdff;
+  --ch-2: #5ae2b2;
+  --ch-3: #ffd17d;
+  --ch-4: #cfa7ff;
+}
+
+html.theme-dark body {
+  background: #050a15;
+}
+
+html.theme-dark .screen {
+  background:
+    radial-gradient(48% 60% at 4% 0%, #0d4a8c 0%, rgba(13, 74, 140, 0) 65%),
+    radial-gradient(42% 56% at 100% 0%, #4d227b 0%, rgba(77, 34, 123, 0) 64%),
+    radial-gradient(54% 60% at 88% 100%, #07506a 0%, rgba(7, 80, 106, 0) 67%),
+    radial-gradient(44% 52% at 0% 100%, #5c2a40 0%, rgba(92, 42, 64, 0) 65%),
+    linear-gradient(135deg, #050a15 0%, #0a1127 45%, #061321 100%);
+}
+
+html.theme-dark .screen::before {
+  background:
+    radial-gradient(28% 34% at 20% 25%, rgba(36, 112, 255, 0.56), transparent 68%),
+    radial-gradient(22% 28% at 81% 24%, rgba(145, 77, 255, 0.42), transparent 68%),
+    radial-gradient(26% 30% at 78% 78%, rgba(27, 199, 246, 0.36), transparent 68%),
+    radial-gradient(22% 26% at 23% 82%, rgba(255, 118, 104, 0.22), transparent 68%);
+  filter: blur(68px) saturate(145%);
+}
+
+html.theme-dark .screen::after {
+  background:
+    radial-gradient(36% 25% at 24% 37%, rgba(157, 203, 255, 0.16), transparent 72%),
+    linear-gradient(118deg, transparent 28%, rgba(176, 213, 255, 0.11) 40%, transparent 52%);
+  mix-blend-mode: screen;
+}
+
+/* ------------------------------------------------------------------ */
+/* Chrome                                                              */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .appbar {
+  border-color: rgba(167, 206, 255, 0.2);
+  background: linear-gradient(135deg, rgba(20, 35, 64, 0.75), rgba(9, 18, 36, 0.52) 44%, rgba(16, 28, 52, 0.62));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(7, 15, 28, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.theme-dark .brand-title {
+  color: #f1f7ff;
+}
+
+html.theme-dark .primary-nav {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dark .nav-item {
+  color: var(--nav-fg);
+}
+
+html.theme-dark .nav-item:hover {
+  color: #e7f2ff;
+}
+
+html.theme-dark .nav-item.active {
+  background: linear-gradient(180deg, rgba(111, 174, 255, 0.36), rgba(66, 122, 235, 0.18));
+  box-shadow:
+    0 5px 18px rgba(23, 72, 168, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(167, 211, 255, 0.14);
+  color: var(--nav-active-color);
+}
+
+html.theme-dark .appbar-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: var(--text-2);
+}
+
+html.theme-dark button.appbar-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html.theme-dark .appbar-chip .icon {
+  color: var(--text-2);
+}
+
+html.theme-dark .statusbar {
+  border-top: 0;
+  background: transparent;
+  color: #a9bdd8;
+}
+
+html.theme-dark .statusbar .status-sep {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared controls                                                     */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .btn-primary {
+  box-shadow: 0 8px 22px rgba(14, 79, 196, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+html.theme-dark .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: var(--text-1);
+}
+
+html.theme-dark .btn-soft {
+  border-color: rgba(148, 202, 255, 0.3);
+  background: linear-gradient(180deg, rgba(79, 148, 255, 0.26), rgba(43, 102, 221, 0.16));
+  box-shadow: 0 6px 18px rgba(10, 40, 100, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #cfe6ff;
+}
+
+html.theme-dark .btn-ghost {
+  color: var(--text-2);
+}
+
+html.theme-dark .icon-btn {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--text-2);
+}
+
+html.theme-dark .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html.theme-dark .icon-btn.sm {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.theme-dark .icon-btn.sm:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+html.theme-dark .icon-btn.soft {
+  border-color: transparent;
+  background: var(--accent-soft);
+  box-shadow: none;
+  color: var(--accent);
+}
+
+html.theme-dark .search-field,
+html.theme-dark .date-field,
+html.theme-dark .device-picker {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(5, 12, 26, 0.52);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+html.theme-dark .workspace-toolbar .select,
+html.theme-dark .filter-panel .select {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--text-1);
+}
+
+html.theme-dark .pill.neutral {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-2);
+}
+
+html.theme-dark .count-badge {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-2);
+}
+
+html.theme-dark .checkbox {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(5, 12, 26, 0.45);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+html.theme-dark .checkbox.checked,
+html.theme-dark .checkbox.partial {
+  background: linear-gradient(180deg, #3e9cff, #176fe4);
+}
+
+html.theme-dark button:focus-visible {
+  outline-color: rgba(139, 200, 255, 0.75);
+}
+
+/* ------------------------------------------------------------------ */
+/* Live preview                                                        */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .device-rail {
+  border-color: rgba(167, 206, 255, 0.18);
+  background: linear-gradient(150deg, rgba(25, 41, 72, 0.68), rgba(10, 19, 37, 0.45) 43%, rgba(14, 26, 48, 0.56));
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(7, 15, 28, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.theme-dark .device-item:hover:not(.selected) {
+  border-color: rgba(147, 190, 255, 0.22);
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dark .device-item.selected {
+  border-color: rgba(136, 190, 255, 0.34);
+  background: linear-gradient(135deg, rgba(92, 160, 255, 0.27), rgba(57, 116, 230, 0.1));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html.theme-dark .device-icon {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--text-2);
+}
+
+html.theme-dark .device-item.selected .device-icon {
+  background: linear-gradient(180deg, rgba(111, 181, 255, 0.32), rgba(55, 119, 235, 0.22));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #b4dbff;
+}
+
+html.theme-dark .rail-tip {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--text-2);
+}
+
+html.theme-dark .rail-tip .icon {
+  color: var(--accent);
+}
+
+html.theme-dark .device-card {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035) 55%, rgba(255, 255, 255, 0.07));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.17);
+}
+
+html.theme-dark .device-card-head .pill.success {
+  background: var(--success-soft);
+}
+
+html.theme-dark .workspace-toolbar {
+  border-color: rgba(167, 206, 255, 0.17);
+  background: linear-gradient(135deg, rgba(25, 41, 72, 0.68), rgba(10, 19, 37, 0.44) 46%, rgba(14, 26, 48, 0.56));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+}
+
+html.theme-dark .toolbar-divider {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dark .segmented {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(5, 12, 26, 0.38);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+html.theme-dark .toolbar-action {
+  color: var(--text-2);
+}
+
+html.theme-dark .toolbar-action .icon {
+  color: var(--text-2);
+}
+
+html.theme-dark .toolbar-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-1);
+}
+
+html.theme-dark .video-grid {
+  border-color: rgba(151, 195, 255, 0.2);
+  background: linear-gradient(152deg, rgba(21, 36, 64, 0.82), rgba(7, 14, 29, 0.9) 44%, rgba(4, 9, 20, 0.93));
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.theme-dark .tile-label,
+html.theme-dark .tile-quality {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(6, 14, 28, 0.52);
+}
+
+/* ------------------------------------------------------------------ */
+/* Replay workspace and query                                          */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .workspace-bar {
+  border-color: rgba(167, 206, 255, 0.18);
+  background: linear-gradient(135deg, rgba(25, 41, 72, 0.7), rgba(10, 19, 37, 0.46) 46%, rgba(14, 26, 48, 0.58));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+}
+
+html.theme-dark .flow-step .num {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--text-2);
+}
+
+html.theme-dark .flow-line {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dark .filter-panel,
+html.theme-dark .table-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(150deg, rgba(25, 41, 72, 0.64), rgba(10, 19, 37, 0.42) 45%, rgba(14, 26, 48, 0.53));
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(7, 15, 28, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+}
+
+html.theme-dark .picker-icon {
+  background: linear-gradient(180deg, rgba(112, 182, 255, 0.28), rgba(60, 124, 240, 0.18));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #b4dbff;
+}
+
+html.theme-dark .chip {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--text-2);
+}
+
+html.theme-dark .chip:hover {
+  border-color: rgba(165, 205, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark .chip.active {
+  border-color: rgba(140, 195, 255, 0.42);
+  background: linear-gradient(180deg, rgba(103, 168, 255, 0.28), rgba(54, 112, 224, 0.16));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #d8ebff;
+}
+
+html.theme-dark .cal-day:hover:not(.selected) {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: var(--text-1);
+}
+
+html.theme-dark .avail-date {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  color: var(--text-2);
+}
+
+html.theme-dark .avail-date:hover {
+  border-color: rgba(165, 205, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark .avail-date.active {
+  border-color: rgba(142, 198, 255, 0.4);
+  background: linear-gradient(180deg, rgba(103, 168, 255, 0.28), rgba(54, 112, 224, 0.16));
+  box-shadow: 0 4px 11px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #d8ebff;
+}
+
+html.theme-dark .results-table thead th {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-3);
+}
+
+html.theme-dark .results-table tbody td {
+  border-bottom-color: rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .results-table tbody tr.selected td {
+  background: rgba(80, 151, 255, 0.13);
+}
+
+html.theme-dark .results-table tbody tr[data-action]:hover td {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .results-table tbody tr.selected[data-action]:hover td {
+  background: rgba(80, 151, 255, 0.17);
+}
+
+html.theme-dark .state-cell {
+  color: var(--text-2);
+}
+
+html.theme-dark .selection-bar {
+  border-top-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+html.theme-dark .selection-info {
+  color: var(--text-2);
+}
+
+html.theme-dark .selection-info .selection-divider {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+html.theme-dark .table-scroll,
+html.theme-dark .filter-panel {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+html.theme-dark .table-scroll::-webkit-scrollbar-thumb,
+html.theme-dark .filter-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  background-clip: padding-box;
+}
+
+/* ------------------------------------------------------------------ */
+/* Player context panel                                                */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .context-panel {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(150deg, rgba(25, 41, 72, 0.64), rgba(10, 19, 37, 0.42) 45%, rgba(14, 26, 48, 0.53));
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(7, 15, 28, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+}
+
+html.theme-dark .context-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html.theme-dark .context-tab {
+  color: var(--text-2);
+}
+
+html.theme-dark .context-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-1);
+}
+
+html.theme-dark .context-tab.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  color: var(--text-1);
+}
+
+html.theme-dark .context-tab .tab-count {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-2);
+}
+
+html.theme-dark .context-tabs .icon-btn.sm {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dark .context-tabs .icon-btn.sm:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html.theme-dark .event-row {
+  border-top-color: rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .channel-row {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .channel-row:hover {
+  border-color: rgba(147, 190, 255, 0.26);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+html.theme-dark .channel-row.active {
+  border-color: rgba(136, 190, 255, 0.36);
+  background: linear-gradient(180deg, rgba(93, 160, 255, 0.25), rgba(57, 116, 230, 0.1));
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+html.theme-dark .channels-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ------------------------------------------------------------------ */
+/* Export                                                              */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .export-path-card,
+html.theme-dark .export-cta-card,
+html.theme-dark .export-empty {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(150deg, rgba(25, 41, 72, 0.64), rgba(10, 19, 37, 0.42) 45%, rgba(14, 26, 48, 0.53));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(7, 15, 28, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+}
+
+html.theme-dark .export-table-head {
+  border-bottom-color: rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .export-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .export-mini-bar,
+html.theme-dark .export-total-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark .export-state.run {
+  color: #8fcbff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty states, dialogs and toasts                                    */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark .empty-state .empty-icon {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: var(--accent);
+}
+
+html.theme-dark .toast {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, rgba(31, 48, 82, 0.93), rgba(13, 24, 44, 0.88));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: var(--text-1);
+}
+
+html.theme-dark .toast-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+html.theme-dark .modal-root {
+  background: rgba(2, 7, 17, 0.58);
+}
+
+html.theme-dark .modal-card {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(145deg, rgba(29, 45, 78, 0.95), rgba(12, 23, 43, 0.91));
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(5, 12, 25, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+html.theme-dark .modal-input {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(5, 12, 26, 0.5);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--text-1);
+}
+
+html.theme-dark .info-grid-modal {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.theme-dark .proto-note {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* ------------------------------------------------------------------ */
+/* Lower-light tuning: quieter ambient glow, deeper glass, less glare  */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark {
+  --text-2: #aec1db;
+  --text-3: #8398b5;
+  --nav-fg: #8b9ebb;
+  --accent: #6cb0ff;
+  --accent-hover: #90c6ff;
+  --accent-soft: rgba(82, 148, 238, 0.14);
+  --accent-border: rgba(120, 176, 246, 0.3);
+  --accent-shadow: 0 8px 24px rgba(4, 37, 98, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --surface: rgba(11, 20, 38, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.055);
+  --surface-3: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(2, 7, 16, 0.65);
+  --seg-bg: rgba(2, 7, 16, 0.55);
+  --table-head-bg: rgba(255, 255, 255, 0.028);
+  --row-selected-bg: rgba(72, 137, 236, 0.11);
+  --selection-bar-bg: rgba(255, 255, 255, 0.022);
+  --border: rgba(150, 186, 240, 0.115);
+  --border-strong: rgba(158, 196, 250, 0.19);
+  --border-soft: rgba(150, 186, 240, 0.06);
+  --chip-bg: rgba(255, 255, 255, 0.05);
+  --button-bg: rgba(255, 255, 255, 0.055);
+  --seg-active-bg: rgba(83, 145, 237, 0.22);
+  --seg-active-fg: #dfedff;
+  --seg-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --item-selected-bg: rgba(73, 136, 232, 0.14);
+  --item-selected-border: rgba(126, 177, 242, 0.26);
+  --item-selected-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.025) inset;
+  --cal-selected-shadow: 0 8px 18px rgba(5, 55, 145, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html.theme-dark body {
+  background: #02050c;
+}
+
+html.theme-dark .screen {
+  background:
+    radial-gradient(48% 60% at 4% 0%, #072446 0%, rgba(7, 36, 70, 0) 66%),
+    radial-gradient(42% 56% at 100% 0%, #251238 0%, rgba(37, 18, 56, 0) 64%),
+    radial-gradient(54% 60% at 88% 100%, #032936 0%, rgba(3, 41, 54, 0) 67%),
+    radial-gradient(44% 52% at 0% 100%, #2c1522 0%, rgba(44, 21, 34, 0) 65%),
+    linear-gradient(135deg, #02050c 0%, #060a18 45%, #030a12 100%);
+}
+
+html.theme-dark .screen::before {
+  background:
+    radial-gradient(28% 34% at 20% 25%, rgba(26, 89, 206, 0.4), transparent 68%),
+    radial-gradient(22% 28% at 81% 24%, rgba(107, 54, 198, 0.3), transparent 68%),
+    radial-gradient(26% 30% at 78% 78%, rgba(18, 153, 197, 0.25), transparent 68%),
+    radial-gradient(22% 26% at 23% 82%, rgba(196, 78, 74, 0.16), transparent 68%);
+  filter: blur(72px) saturate(140%);
+}
+
+html.theme-dark .screen::after {
+  background:
+    radial-gradient(36% 25% at 24% 37%, rgba(157, 203, 255, 0.1), transparent 72%),
+    linear-gradient(118deg, transparent 28%, rgba(176, 213, 255, 0.065) 40%, transparent 52%);
+}
+
+html.theme-dark .appbar {
+  border-color: rgba(166, 201, 255, 0.14);
+  background: linear-gradient(135deg, rgba(12, 22, 41, 0.88), rgba(5, 10, 21, 0.72) 44%, rgba(8, 15, 29, 0.82));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(2, 6, 14, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .primary-nav {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+html.theme-dark .nav-item.active {
+  background: linear-gradient(180deg, rgba(87, 141, 225, 0.3), rgba(49, 94, 191, 0.15));
+  box-shadow:
+    0 5px 18px rgba(3, 21, 60, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(152, 195, 255, 0.12);
+}
+
+html.theme-dark .appbar-chip {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark button.appbar-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dark .btn-primary {
+  background: linear-gradient(180deg, #1760cb, #0e4ba9);
+  box-shadow: 0 8px 20px rgba(5, 38, 102, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+html.theme-dark .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dark .btn-soft {
+  border-color: rgba(128, 181, 246, 0.24);
+  background: linear-gradient(180deg, rgba(64, 119, 214, 0.22), rgba(39, 87, 186, 0.12));
+  box-shadow: 0 6px 18px rgba(3, 25, 68, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #bedcff;
+}
+
+html.theme-dark .icon-btn {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dark .search-field,
+html.theme-dark .date-field,
+html.theme-dark .device-picker {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(2, 7, 16, 0.66);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .workspace-toolbar .select,
+html.theme-dark .filter-panel .select {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .pill.neutral {
+  border-color: rgba(255, 255, 255, 0.055);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .count-badge {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .checkbox {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(2, 7, 16, 0.6);
+}
+
+html.theme-dark .checkbox.checked,
+html.theme-dark .checkbox.partial {
+  background: linear-gradient(180deg, #3188f0, #1462cf);
+  box-shadow: 0 3px 8px rgba(5, 50, 133, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+html.theme-dark .device-rail {
+  border-color: rgba(155, 196, 255, 0.14);
+  background: linear-gradient(150deg, rgba(15, 27, 48, 0.84), rgba(6, 13, 26, 0.68) 43%, rgba(10, 20, 36, 0.77));
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(2, 6, 14, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .device-item:hover:not(.selected) {
+  border-color: rgba(147, 190, 255, 0.17);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.theme-dark .device-item.selected {
+  border-color: rgba(126, 177, 242, 0.26);
+  background: linear-gradient(135deg, rgba(73, 136, 232, 0.24), rgba(46, 96, 198, 0.08));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dark .device-icon {
+  border-color: rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.theme-dark .device-item.selected .device-icon {
+  background: linear-gradient(180deg, rgba(86, 146, 230, 0.25), rgba(44, 95, 192, 0.17));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #a6d1ff;
+}
+
+html.theme-dark .rail-tip {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .device-card {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.05));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+html.theme-dark .workspace-toolbar {
+  border-color: rgba(155, 196, 255, 0.13);
+  background: linear-gradient(135deg, rgba(15, 27, 48, 0.84), rgba(6, 13, 26, 0.67) 46%, rgba(10, 20, 36, 0.77));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .segmented {
+  border-color: rgba(255, 255, 255, 0.075);
+  background: rgba(2, 7, 16, 0.55);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
+}
+
+html.theme-dark .toolbar-action:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html.theme-dark .video-grid {
+  border-color: rgba(143, 185, 246, 0.15);
+  background: linear-gradient(152deg, rgba(12, 24, 46, 0.9), rgba(4, 9, 20, 0.94) 44%, rgba(3, 7, 15, 0.96));
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .tile-label,
+html.theme-dark .tile-quality {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(4, 10, 21, 0.56);
+}
+
+html.theme-dark .workspace-bar {
+  border-color: rgba(155, 196, 255, 0.14);
+  background: linear-gradient(135deg, rgba(15, 27, 48, 0.86), rgba(6, 13, 26, 0.69) 46%, rgba(10, 20, 36, 0.79));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .flow-step .num {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .filter-panel,
+html.theme-dark .table-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(150deg, rgba(15, 27, 48, 0.81), rgba(6, 13, 26, 0.66) 45%, rgba(10, 20, 36, 0.74));
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(2, 6, 14, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .picker-icon {
+  background: linear-gradient(180deg, rgba(86, 146, 230, 0.24), rgba(44, 95, 192, 0.16));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  color: #a6d1ff;
+}
+
+html.theme-dark .chip {
+  border-color: rgba(255, 255, 255, 0.095);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html.theme-dark .chip:hover {
+  border-color: rgba(165, 205, 255, 0.22);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .chip.active {
+  border-color: rgba(128, 181, 246, 0.32);
+  background: linear-gradient(180deg, rgba(77, 133, 220, 0.25), rgba(43, 87, 178, 0.13));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #cfe4ff;
+}
+
+html.theme-dark .cal-day:hover:not(.selected) {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html.theme-dark .avail-date {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.065);
+}
+
+html.theme-dark .avail-date.active {
+  border-color: rgba(128, 181, 246, 0.32);
+  background: linear-gradient(180deg, rgba(77, 133, 220, 0.25), rgba(43, 87, 178, 0.13));
+  box-shadow: 0 4px 11px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  color: #cfe4ff;
+}
+
+html.theme-dark .results-table thead th {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html.theme-dark .results-table tbody td {
+  border-bottom-color: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .results-table tbody tr.selected td {
+  background: rgba(72, 137, 236, 0.105);
+}
+
+html.theme-dark .results-table tbody tr[data-action]:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html.theme-dark .results-table tbody tr.selected[data-action]:hover td {
+  background: rgba(72, 137, 236, 0.135);
+}
+
+html.theme-dark .selection-bar {
+  border-top-color: rgba(255, 255, 255, 0.065);
+  background: rgba(255, 255, 255, 0.022);
+}
+
+html.theme-dark .context-panel {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(150deg, rgba(15, 27, 48, 0.81), rgba(6, 13, 26, 0.66) 45%, rgba(10, 20, 36, 0.74));
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(2, 6, 14, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .stage-shell {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(152deg, rgba(14, 27, 52, 0.9), rgba(5, 10, 22, 0.93) 42%, rgba(3, 7, 16, 0.95));
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .transport-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .context-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .context-tab.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+html.theme-dark .context-tab .tab-count {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html.theme-dark .context-tabs .icon-btn.sm {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark .context-tabs .icon-btn.sm:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dark .event-row {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .channel-row {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html.theme-dark .channel-row:hover {
+  border-color: rgba(147, 190, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html.theme-dark .channel-row.active {
+  border-color: rgba(126, 177, 242, 0.28);
+  background: linear-gradient(180deg, rgba(73, 136, 232, 0.22), rgba(46, 96, 198, 0.09));
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dark .export-path-card,
+html.theme-dark .export-cta-card,
+html.theme-dark .export-empty {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(150deg, rgba(15, 27, 48, 0.81), rgba(6, 13, 26, 0.66) 45%, rgba(10, 20, 36, 0.74));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(2, 6, 14, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .export-table-head {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .export-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html.theme-dark .export-mini-bar,
+html.theme-dark .export-total-bar {
+  background: rgba(255, 255, 255, 0.075);
+}
+
+html.theme-dark .export-state.run {
+  color: #82bdff;
+}
+
+html.theme-dark .empty-state .empty-icon {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+html.theme-dark .toast {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(19, 31, 55, 0.96), rgba(8, 15, 30, 0.94));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+html.theme-dark .modal-root {
+  background: rgba(0, 3, 9, 0.68);
+}
+
+html.theme-dark .modal-card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(17, 29, 52, 0.97), rgba(7, 14, 28, 0.95));
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(2, 6, 14, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+html.theme-dark .modal-input {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(2, 7, 16, 0.65);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .info-grid-modal {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.theme-dark .proto-note {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html.theme-dark #app.cinema-on {
+  background: radial-gradient(72% 72% at 50% 18%, #0d1c31 0%, #050d1b 55%, #02050c 100%) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Nocturne / 星夜玻璃：夜空、星点、月光与夜色示例画面                     */
+/* ------------------------------------------------------------------ */
+
+html.theme-dark {
+  --text-2: #adc0db;
+  --text-3: #8296b4;
+  --nav-fg: #8a9bb7;
+  --accent: #a5c8ff;
+  --accent-hover: #c3dcff;
+  --accent-soft: rgba(144, 184, 255, 0.12);
+  --accent-border: rgba(166, 203, 255, 0.32);
+  --text-on-accent: #05101e;
+  --accent-shadow: 0 10px 26px rgba(36, 83, 176, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --seg-active-bg: rgba(130, 168, 235, 0.2);
+  --seg-active-fg: #f2f7ff;
+  --seg-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --item-selected-bg: rgba(126, 161, 231, 0.16);
+  --item-selected-border: rgba(176, 204, 255, 0.28);
+  --item-selected-shadow: 0 8px 20px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --moon-gradient: linear-gradient(180deg, #e7f2ff 0%, #a8c7f4 100%);
+  --moon-glow: 0 0 18px rgba(126, 170, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.night-stars {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.84;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.9), transparent 100%),
+    radial-gradient(1.5px 1.5px at 136px 92px, rgba(184, 214, 255, 0.76), transparent 100%),
+    radial-gradient(1px 1px at 226px 174px, rgba(255, 255, 255, 0.72), transparent 100%),
+    radial-gradient(1.8px 1.8px at 76px 202px, rgba(255, 255, 255, 0.7), transparent 100%),
+    radial-gradient(1px 1px at 302px 54px, rgba(201, 190, 255, 0.74), transparent 100%),
+    radial-gradient(2px 2px at 188px 248px, rgba(222, 235, 255, 0.82), transparent 100%);
+  background-repeat: repeat;
+  background-size: 280px 240px, 360px 300px, 420px 340px, 300px 280px, 460px 380px, 520px 420px;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, transparent 48%, #000 96%);
+  mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, transparent 48%, #000 96%);
+  animation: night-twinkle 7s ease-in-out infinite alternate, night-drift 46s ease-in-out infinite alternate;
+}
+
+html.theme-dark .night-stars {
+  display: block;
+}
+
+html.theme-dark #app.cinema-on .night-stars {
+  display: none;
+}
+
+html.theme-dark .screen {
+  background:
+    radial-gradient(48% 58% at 2% 0%, #061a36 0%, transparent 66%),
+    radial-gradient(42% 52% at 100% 0%, #1a1130 0%, transparent 64%),
+    radial-gradient(52% 58% at 88% 100%, #032330 0%, transparent 67%),
+    radial-gradient(42% 50% at 0% 100%, #1d1020 0%, transparent 65%),
+    linear-gradient(145deg, #01030a 0%, #050918 48%, #020810 100%);
+}
+
+html.theme-dark .screen::before {
+  background:
+    radial-gradient(28% 34% at 20% 25%, rgba(30, 92, 220, 0.34), transparent 68%),
+    radial-gradient(22% 28% at 81% 24%, rgba(108, 65, 214, 0.28), transparent 68%),
+    radial-gradient(26% 30% at 78% 78%, rgba(24, 155, 207, 0.22), transparent 68%),
+    radial-gradient(22% 26% at 23% 82%, rgba(179, 81, 107, 0.12), transparent 68%);
+}
+
+html.theme-dark .screen::after {
+  opacity: 0.55;
+}
+
+html.theme-dark .appbar {
+  border-color: rgba(167, 194, 255, 0.15);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(2, 6, 14, 0.42),
+    inset 0 1px 0 rgba(211, 227, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html.theme-dark .primary-nav {
+  border-color: rgba(203, 220, 255, 0.08);
+  background: rgba(181, 204, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(218, 232, 255, 0.11);
+}
+
+html.theme-dark .nav-item {
+  color: var(--nav-fg);
+}
+
+html.theme-dark .nav-item:hover {
+  color: #e3eeff;
+}
+
+html.theme-dark .nav-item.active {
+  background: linear-gradient(180deg, rgba(143, 177, 242, 0.25), rgba(66, 95, 168, 0.13));
+  color: #f4f8ff;
+  box-shadow:
+    0 0 0 1px rgba(188, 211, 255, 0.15),
+    0 6px 22px rgba(6, 24, 68, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html.theme-dark .appbar-chip {
+  border-color: rgba(203, 220, 255, 0.11);
+  background: linear-gradient(180deg, rgba(199, 218, 255, 0.085), rgba(199, 218, 255, 0.025));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(224, 236, 255, 0.11);
+}
+
+html.theme-dark .appbar-chip .badge:not(.soft) {
+  background: var(--moon-gradient);
+  box-shadow: var(--moon-glow);
+  color: #05101e;
+}
+
+html.theme-dark .btn-primary {
+  background: var(--moon-gradient);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 10px 26px rgba(54, 104, 197, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: #05101e;
+}
+
+html.theme-dark .btn-primary .spinner {
+  border-color: rgba(6, 16, 31, 0.2);
+  border-top-color: #07152b;
+}
+
+html.theme-dark .flow-step.active .num {
+  background: var(--moon-gradient);
+  box-shadow: var(--moon-glow);
+  color: #05101e;
+}
+
+html.theme-dark .checkbox.checked,
+html.theme-dark .checkbox.partial {
+  background: var(--moon-gradient);
+  box-shadow: 0 3px 12px rgba(17, 61, 142, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: #05101e;
+}
+
+html.theme-dark .cal-day.selected {
+  background: var(--moon-gradient);
+  box-shadow: var(--moon-glow);
+  color: #05101e;
+}
+
+html.theme-dark .cal-day.selected::after {
+  background: #05101e;
+}
+
+html.theme-dark .selection-info .check-circle {
+  background: var(--moon-gradient);
+  box-shadow: var(--moon-glow);
+  color: #05101e;
+}
+
+html.theme-dark .tile-action.accent,
+html.theme-dark .transport-btn.primary {
+  background: var(--moon-gradient);
+  box-shadow: var(--moon-glow);
+  color: #05101e;
+}
+
+html.theme-dark .btn-soft {
+  color: #bfd8fb;
+}
+
+html.theme-dark .empty-state .empty-icon {
+  color: var(--accent);
+}
+
+/* The sample frames get a night-time grade only while the night theme is active.
+   Real production video would never be filtered by a UI theme. */
+html.theme-dark .video-tile[data-kind="front"]:not(.offline) .scene svg,
+html.theme-dark .channel-thumb[data-kind="front"] svg {
+  filter: brightness(0.66) saturate(0.78) contrast(1.08) hue-rotate(-8deg);
+}
+
+html.theme-dark .video-tile[data-kind="cabin"]:not(.offline) .scene svg,
+html.theme-dark .channel-thumb[data-kind="cabin"] svg {
+  filter: brightness(0.8) saturate(0.82) contrast(1.04) hue-rotate(-4deg);
+}
+
+html.theme-dark .video-tile[data-kind="rear"]:not(.offline) .scene svg,
+html.theme-dark .channel-thumb[data-kind="rear"] svg {
+  filter: brightness(0.72) saturate(0.83) contrast(1.06) hue-rotate(-5deg);
+}
+
+html.theme-dark .video-tile[data-kind="side"]:not(.offline) .scene svg,
+html.theme-dark .channel-thumb[data-kind="side"] svg {
+  filter: brightness(0.68) saturate(0.82) contrast(1.06) hue-rotate(-9deg);
+}
+
+html.theme-dark .video-tile .scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(2, 7, 24, 0.28), rgba(2, 5, 18, 0.02) 42%, rgba(1, 4, 14, 0.32)),
+    radial-gradient(60% 48% at 50% 56%, rgba(48, 92, 214, 0.1), transparent 75%);
+}
+
+html.theme-dark .channel-thumb {
+  position: relative;
+}
+
+html.theme-dark .channel-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 7, 24, 0.22), rgba(1, 4, 14, 0.3));
+}
+
+html.theme-dark .tile-offline .scene::after {
+  display: none;
+}
+
+@keyframes night-twinkle {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes night-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-14px, 9px, 0);
+  }
+}

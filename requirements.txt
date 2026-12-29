@@ -1,0 +1,12 @@
+# DvrMangerTool Python 依赖
+#
+# 一键安装 (推荐): 运行 setup.bat —— 自动建 .venv 并装好全部依赖
+# 手动安装:        pip install -r requirements.txt
+#
+# FFmpeg 无需另外安装: 项目已自带 third_party/ffmpeg/bin/{ffmpeg,ffprobe}.exe,
+# cooclient/ffmpeg_locate.py 会自动优先使用它。详见 README.md。
+
+PySide6>=6.6
+# 音频播放回退后端 (当 PySide6 未包含 QtMultimedia 时使用, 捆绑 PortAudio, 跨平台可靠)
+sounddevice>=0.4.6
+

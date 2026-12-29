@@ -1,0 +1,64 @@
+# ===== Python =====
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ===== PyInstaller 构建产物 =====
+build/
+build_dir/
+build_static/
+build_tmp/
+dist/
+out/
+out_v2/
+out_static/
+# 单文件版运行时解压目录 / 打包探针残留 (若被 --runtime-tmpdir 落到当前目录)
+_MEI*/
+_probe_*/
+
+# ===== 交接源码压缩包 =====
+DvrMangerTool_src_*.zip
+
+# ===== 便携打包 / 压缩包 =====
+*_portable.zip
+*_portable.zip.bak
+*.zip.bak
+
+# ===== C/C++ 编译中间产物 (保留 bridge.exe / DiskRead.* / 源码) =====
+native/*.obj
+native/.ctmp/
+
+# ===== 32 位 MinGW 工具链 (编译 native/bridge.exe 用, 见 native/build_mingw.bat) =====
+# 体积 600MB+, 不进 git; 但**交接 zip 必须包含**, 由 tools/make_src_zip.py 自动打包。
+.toolchain/
+.tmpwork/
+
+# ===== 项目自带 FFmpeg (运行时必需, 见 third_party/ffmpeg) =====
+# 本地源码运行直接使用, 无需外部安装。
+# 可执行文件过大不进 git (README.txt / LICENSE 保留), 交接 zip 由 make_src_zip.py 包含。
+third_party/ffmpeg/bin/*.exe
+third_party/ffmpeg/bin/*.dll
+
+# ===== 运行日志 / 临时文件 =====
+*.log
+tests/sim.log
+tests/_tmp/
+first_keyframe.bin
+
+# ===== 截图 / 本地数据 =====
+snapshots/
+
+# ===== IDE / 系统 =====
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# Local release configuration, excluded from version control
+/_dvr_amap_default.py

@@ -1,0 +1,375 @@
+
+服务器通信协议
+V1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. 协议基础
+　　控制类指令由xml格式组成。
+　　帧类媒体数据由帧头结构体+帧数据组成。
+　　文件类数据直接传输二进制数据。
+　　标准xml格式如下：
+　　<message>
+　　	<head>
+　　		<version>1.0.0.0</version>
+　　		<id>消息ID</id>
+　　	</head>
+　　	<body>
+　　		<!--消息体-->
+　　	</body>
+　　</message>
+　　
+2. 通信连接
+　　通信协议采用 TCP，终端作为服务器端。
+　　客户端根据需要主动发起连接，连接建立后即可发送控制指令。
+　　客户端根据指令的执行情况，主动断开连接（短连接）。
+　　9001指令建立的连接为常连接，常连接指令可传输指定类型的指令数据。
+
+3. 协议分类
+序号消息名称消息ID1注册指令10002实时音视频10013实时抓拍10024文件查询10035文件查询应答80036文件下载10047文件下载应答800410码流下载(按帧方式)100611码流下载应答800612请求关键帧100723文件上传101324文件上传应答801327获取产品信息状态101528获取产品信息状态应答801534设备控制101935设备控制应答80194445常连接心跳指令900046媒体帧指令900147文件路径指令900248常连接控制指令9003　　
+　　
+　　
+　　
+4. 数据格式
+4.1. 注册认证
+   消息ID：1000
+   消息体：无
+   消息应答：消息8000
+   举例：
+   <message>
+   	<head>
+   		<version>1.1.1.1</version>
+   		<id>1000</id>
+   	</head>
+   	<body>
+   	</body>
+   </message>
+
+4.2. 注册认证应答
+   消息ID：8000
+   消息体：
+关键字数据类型描述备注resultint0：失败，1：成功devidstring设备ID   消息应答：无
+   举例：
+<message>
+	<head>
+		<version>1.1.1.1</version>
+		<id>8000</id>
+	</head>
+	<body>
+		<result>1</result>
+		<devid>013900000003</devid>
+	</body>
+</message>
+
+4.3. 实时音视频
+   消息ID：1001
+   消息体：
+关键字数据类型描述备注chnint通道号0~ntypeint媒体类型:0-视频,1-对讲,2-监听,3-广播streamint码流类型,媒体类型为0时有效,0-主码流,1-子码流actionint动作类型，0-停止，1-启动linkint连接类型，0-当前链路，1-新建链路addrstring链接地址,link为1时有效portint链接端口,link为1时有效   消息应答：帧类媒体数据，即码流数据信息+码流数据。
+　　码流数据信息定义如下：
+　　typedef struct{
+　　	char frame_head[8]; // 字符串########
+　　	long long			frame_pts;//帧时间戳
+　　	unsigned int		frame_type;//帧类型:0-P帧,1-I帧,2-B帧,3-音频帧,4-报警帧,5-二进制帧
+　　	unsigned int		frame_chn;//通道
+　　	unsigned int		frame_len;//帧长度
+　　}FrameInfo_t;
+　　
+　　举例：
+　　<message>
+　　	<head>
+　　		<version>1.0.0.0</version>
+　　		<id>1001</id>
+　　	</head>
+　　	<body>
+　　		<chn>1</chn>
+　　		<type>0</type>
+　　		<stream>0</stream>
+　　		<action>1</action>
+　　		<link>0</link>
+　　		<addr>192.168.1.100</addr>
+　　		<port>5677</port>
+　　	</body>
+　　</message>
+4.4. 实时抓拍
+   消息ID：1002
+   消息体：
+关键字数据类型描述备注chnint通道号0~nsizeint图片大小storeint本地存储,0-不存储,1-存储uploadint上传，0-不上传,1-上传uptypeint上传类型，0-文件数据,1-文件路径countint抓拍张数1~nintervalint抓拍间隔,单位毫秒linkint连接类型，0-当前链路，1-新建链路addrstring链接地址,link为1时有效portint链接端口,link为1时有效   消息应答：文件二进制数据或者消息9002
+4.5. 历史查询
+   消息ID：1003
+   消息体：
+关键字数据类型描述备注chnint通道号0~ntypeint查询类型:
+0- 按时间视频查询,
+1- 按时间图片查询,
+2- 按顺序视频查询,
+3- 按天图片查询,
+4- 日志,
+5- 配置文件
+6- 按时间标准录像文件查询,alarmint报警,0-所有类型,1-报警类型starttimeint起始时间，time_t类型，秒数endtimeint结束时间linkint连接类型，0-当前链路，1-新建链路addrstring链接地址,link为1时有效portint链接端口,link为1时有效   消息应答：消息8003
+4.6. 历史查询应答
+   消息ID：8003
+   消息体：
+关键字数据类型描述备注chnint通道号0~ntypeint查询类型:0-按时间视频查询,1-按时间图片查询,2-按顺序视频查询,3-按天图片查询,4-日志,5-配置文件totalpktint总包数curpktint当前包数countint当前包文件个数filexml文件信息，详细如下表   file消息体：
+关键字数据类型描述备注namestring文件路径信息sizeint文件大小timeint文件时长dateint文件起始时间chnint通道信息alarmtypeint报警类型filetypeint文件类型:0-标准文件,1-设备打包文件,2-虚拟文件   消息应答：无
+　　举例：
+　　<message>
+　　	<head>
+　　		<version>1.0.0.0</version>
+　　		<id>8003</id>
+　　	</head>
+　　	<body>
+　　		<chn>1</chn>
+　　		<type>0</type>
+　　		<totalpkt>5</totalpkt>
+　　		<curpkt>1</curpkt>
+　　		<count>5</count>
+　　		<file>
+　　			<name>/mnt/sd/rec/20151031/220008.mp4</name>
+　　			<size>16829797</size>
+　　			<time>60</time>
+　　			<date>1447483647</date>
+　　			<chn>1</chn>
+　　			<alarmtype>1</alarmtype>
+　　			<filetype>1</filetype>
+　　		</file>
+　　		<file>
+　　			<name>/mnt/sd/rec/20151031/220008.mp4</name>
+　　			<size>16829797</size>
+　　			<time>60</time>
+　　			<date>1447483647</date>
+　　			<chn>1</chn>
+　　			<alarmtype>1</alarmtype>
+　　			<filetype>1</filetype>
+　　		</file>
+　　		<file>
+　　			<name>/mnt/sd/rec/20151031/220008.mp4</name>
+　　			<size>16829797</size>
+　　			<time>60</time>
+　　			<date>1447483647</date>
+　　			<chn>1</chn>
+　　			<alarmtype>1</alarmtype>
+　　			<filetype>1</filetype>
+　　		</file>
+　　		<file>
+　　			<name>/mnt/sd/rec/20151031/220008.mp4</name>
+　　			<size>16829797</size>
+　　			<time>60</time>
+　　			<date>1447483647</date>
+　　			<chn>1</chn>
+　　			<alarmtype>1</alarmtype>
+　　			<filetype>1</filetype>
+　　		</file>
+　　		<file>
+　　			<name>/mnt/sd/rec/20151031/220008.mp4</name>
+　　			<size>16829797</size>
+　　			<time>60</time>
+　　			<date>1447483647</date>
+　　			<chn>1</chn>
+　　			<alarmtype>1</alarmtype>
+　　			<filetype>1</filetype>
+　　		</file>
+　　	</body>
+　　</message>
+4.7. 文件下载
+   消息ID：1004
+   消息体：
+关键字数据类型描述备注typeint类型,0-标准文件,1-设备打包文件storeint0-下载到U盘，1-下载到手机filestring文件路径linkint连接类型，0-当前链路，1-新建链路addrstring链接地址,link为1时有效portint链接端口,link为1时有效   消息应答：文件二进制数据或者进度xml信息
+   举例：
+   <message>
+   	<head>
+   		<version>1.0.0.0</version>
+   		<id>1004</id>
+   	</head>
+   	<body>
+   		<type>0</type>
+   		<storetype>1</storetype>
+   		<file>/mnt/sd/rec/20151103/094029.mp4</file>
+   		<link>0</link>
+   		<addr>192.168.1.100</addr>
+   		<port>5567</port>
+   	</body>
+   </message>
+4.8. 文件下载应答
+   消息ID：8004
+   消息体：
+关键字数据类型描述备注resultint进度,取值0~100   消息应答：无
+   举例：
+   <message>
+   	<head>
+   		<version>1.1.1.1</version>
+   		<id>8004</id>
+   	</head>
+   	<body>
+   		<result>0</result>
+   	</body>
+   </message>
+4.9. 码流下载(按帧方式)
+   消息ID：1006
+   消息体：
+关键字数据类型描述备注typeint2-虚拟文件storeint0-下载到U盘，1-下载到手机filestring文件路径linkint连接类型，0-当前链路，1-新建链路addrstring链接地址,link为1时有效portint链接端口,link为1时有效   消息应答：帧类媒体数据（即：数据帧信息+帧数据，帧信息参考4.42节）或者进度xml信息
+4.10. 码流下载应答
+   消息ID：8006
+   消息体：
+关键字数据类型描述备注resultint进度,取值0~100   消息应答：无
+   举例：
+   <message>
+   	<head>
+   		<version>1.1.1.1</version>
+   		<id>8006</id>
+   	</head>
+   	<body>
+   		<result>0</result>
+   	</body>
+</message>
+4.11. 请求关键帧
+   消息ID：1007
+   消息体：
+关键字数据类型描述备注chnint通道号0~n   消息应答：无
+   消息应答：无
+4.12. 上传文件
+   消息ID：1013
+   消息体：
+关键字数据类型描述备注filenamestring文件名filetypeint文件类型:0-主机升级文件,1-抓拍图片,2-单片机升级文件,3-配置文件filesizeint大小filecrcint校验码fileversionstring版本号   消息应答：消息8013
+4.13. 上传文件应答
+   消息ID：8013
+   消息体：
+关键字数据类型描述备注resultint0表示成功,1表示失败   消息应答：无
+4.14. MDVR获取产品信息状态
+   消息ID：1015
+   消息体：
+关键字数据类型描述备注typeint类型：
+0-产品信息,
+1-系统状态，linkint连接类型：
+0- 短连接
+1- 常连接intervalint常连接上报间隔，单位：秒   消息应答：消息8015
+4.15. MDVR获取产品信息状态应答
+   消息ID：8015
+   消息体：
+关键字数据类型描述备注typeint类型，参考4.24节的类型productinfo/
+sysstatusxml根据type类型不同，选择其中一个关键字   productinfo消息体：
+关键字数据类型描述备注DevTypeint设备类型VChnCountint视频通道数AChnCountint音频通道数InCountintIO输入通道数OutCountintIO输出通道数SerialCountint串口个数DiskCountint磁盘个数DiskArrystring磁盘类型AuthRststring认证状态MacstringMAC地址   sysstatus消息体：
+关键字数据类型描述备注hwversionstring硬件版本swversionstring软件版本mcuversionstringMCU版本devidstring设备编号voltageint电压temperatureint温度accintACC状态lockint锁状态iostatusstringIO状态gsensorstringGsensor状态gpsstringGps状态center1string中心1连接状态center2string中心2连接状态DiskArrystring磁盘状态G4string4G状态WIFIstringWIFI状态recordint录像状态，0-未录像，1-录像中   
+   消息应答：无
+　　举例：
+　　<message>
+　　	<head>
+　　		<version>1.1.1.1</version>
+　　		<id>8015</id>
+　　	</head>
+　　	<body>
+　　		<type>0</type>
+　　		<sysstatus>
+　　			<hwversion>0</hwversion>
+　　			<swversion>0</swversion>
+　　			<mcuversion>0</mcuversion>
+　　			<devid>0</devid>
+　　			<voltage>0</voltage>
+　　			<temperature>0</temperature>
+　　			<acc>0</acc>
+　　			<lock>0</lock>
+　　			<iostatus>0</iostatus>
+　　			<gsensor>0</gsensor>
+　　			<gps>0</gps>
+　　			<center1>0</center1>
+　　			<center2>0</center2>
+　　			<DiskArry>0</DiskArry>
+　　			<G4>0</G4>
+　　			<WIFI>0</WIFI>
+　　			<record>0</record>
+　　	</sysstatus>
+　　		<productinfo>
+　　			<DevType>0</DevType>
+　　			<VChnCount>0</VChnCount>
+　　			<AChnCount>0</AChnCount>
+　　			<InCount>0</InCount>
+　　			<OutCount>0</OutCount>
+　　			<SerialCount>0</SerialCount>
+　　			<DiskCount>0</DiskCount>
+　　			<DiskArry>0</DiskArry>
+　　			<AuthRst>0</AuthRst>
+　　		</productinfo>
+　　	</body>
+　　</message>
+　　
+　　
+4.16. 设备控制
+   消息ID：1019
+   消息体：
+关键字数据类型描述备注typeint0：设置时钟，1：格式化磁盘，2：Gsensor校准，3：恢复出厂设置，4：重启设备，5：到处参数，6：导入参数datetimestring例如：2017-04-28 14:30:45disknamestring磁盘名称   消息应答：8019
+　　
+4.17. 设备控制应答
+   消息ID：8019
+   消息体：
+关键字数据类型描述备注resultint0表示成功,1表示失败   消息应答：无
+　　
+　　
+　　
+4.18. 常连接心跳指令
+   消息ID：9000
+   消息体：无
+关键字数据类型描述备注   消息应答：无
+
+4.19. 媒体帧指令
+   消息ID：9001
+   消息体：无
+   消息应答：无
+
+4.20. 文件路径指令
+   消息ID：9002
+   消息体：
+关键字数据类型描述备注filepathstring文件全路径   消息应答：无
+
+4.21. 常连接控制指令
+   消息ID：9003
+   消息体：无
+关键字数据类型描述备注   消息应答：无
+
+4.22. 
+　　
+5. 码流帧数据结构
+   帧头结构体：FrameInfo_t
+   消息体：
+关键字数据类型描述备注frame_headchar[8]字符串：########frame_ptslonglong时间戳，微妙级frame_typeint帧类型:0-P帧,1-I帧,2-B帧,3-音频帧,4-报警帧,5-二进制帧frame_chnint通道0~nframe_lenint帧数据长度   消息应答：无
+
+6. 修改记录
+
+
+
+
+
+
+
+
+
+

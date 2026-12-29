@@ -1,0 +1,167 @@
+:root {
+  --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --bg: #f2f4f7;
+  --appbar-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --workspace-bar-bg: #ffffff;
+  --toolbar-bg: #ffffff;
+  --footer-bg: #ffffff;
+  --selection-bar-bg: #ffffff;
+
+  --surface: #ffffff;
+  --surface-2: #f5f7fa;
+  --surface-3: #edf1f6;
+  --input-bg: #ffffff;
+  --seg-bg: #f2f5f9;
+  --table-head-bg: #f7f9fc;
+  --row-selected-bg: #f1f6ff;
+  --border: #dee4ec;
+  --border-strong: #cbd4e0;
+  --border-soft: #ebeff4;
+
+  --text-1: #172231;
+  --text-2: #536173;
+  --text-3: #606e81;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eaf1ff;
+  --accent-border: #bbd0ff;
+  --text-on-accent: #ffffff;
+  --accent-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  --success: #0b7a56;
+  --success-soft: #e7f7f0;
+  --warning: #8f5406;
+  --warning-soft: #fdf3e2;
+  --danger: #c2373e;
+  --danger-soft: #fdecec;
+
+  --chip-bg: #f5f7fa;
+  --button-bg: #ffffff;
+  --brand-radius: 9px;
+  --brand-shadow: 0 5px 12px rgba(37, 99, 235, 0.22);
+  --chip-radius: 999px;
+  --btn-radius: 7px;
+  --icon-btn-radius: 7px;
+  --field-radius: 7px;
+  --segment-radius: 7px;
+  --seg-active-bg: #ffffff;
+  --seg-active-fg: #1d4ed8;
+  --seg-active-shadow: 0 1px 3px rgba(23, 34, 49, 0.13);
+
+  --nav-fg: #5a687a;
+  --nav-active-color: #1d4ed8;
+  --nav-active-bg: #eaf1ff;
+  --nav-indicator: transparent;
+
+  --item-selected-bg: #f0f5ff;
+  --item-selected-border: #bfd4ff;
+  --item-selected-shadow: none;
+
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 9px;
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.03);
+  --cal-selected-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+
+  --video-border: rgba(255, 255, 255, 0.085);
+  --video-radius: 6px;
+  --stage-bg: #070d14;
+  --stage-surface: #0b141d;
+  --stage-control: #131f2a;
+  --stage-border: rgba(255, 255, 255, 0.085);
+  --stage-text: #f0f6fb;
+  --stage-muted: #91a3b3;
+  --stage-accent: #70acff;
+  --stage-on-accent: #071426;
+  --stage-accent-soft: rgba(112, 172, 255, 0.25);
+  --stage-warning: #f1b55f;
+  --stage-danger: #ff858c;
+  --stage-chip-radius: 8px;
+  --stage-radius: 12px;
+  --stage-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+
+  --ch-1: #2563eb;
+  --ch-2: #0f9a6e;
+  --ch-3: #b26b0c;
+  --ch-4: #7c5cd6;
+  --map-accent: #5b9bff;
+}
+
+.appbar {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.035);
+}
+
+.primary-nav {
+  margin-left: 16px;
+  gap: 3px;
+}
+
+.nav-item {
+  height: 34px;
+  align-self: center;
+  padding: 0 14px;
+  border-radius: 8px;
+}
+
+.nav-item::after {
+  display: none;
+}
+
+.nav-item.active {
+  background: var(--nav-active-bg);
+}
+
+.search-field,
+.date-field,
+.device-picker {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.025);
+}
+
+.chip.active {
+  font-weight: 600;
+}
+
+.device-icon {
+  background: var(--surface-2);
+}
+
+.rail-tip {
+  background: #f7f9fc;
+}
+
+.results-table tbody tr.selected td {
+  color: var(--text-1);
+}
+
+/* The video wall becomes a deliberate dark canvas inside the light shell. */
+.live-main {
+  background: var(--bg);
+}
+
+.video-stage {
+  padding: 0 12px 12px;
+  background: var(--bg);
+}
+
+.video-grid {
+  padding: 10px;
+  background: var(--stage-bg);
+  border-radius: var(--stage-radius);
+  box-shadow: var(--stage-shadow);
+}
+
+.video-grid .video-tile {
+  border-radius: 6px;
+}
+
+.context-tabs .context-tab.active::after {
+  background: var(--accent);
+}
+
+.timeline-labels {
+  color: var(--stage-muted);
+}

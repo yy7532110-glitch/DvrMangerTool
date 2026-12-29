@@ -1,0 +1,4263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1440, initial-scale=1">
+  <title>DvrMangerTool UI 概念 A · 石墨蓝</title>
+  <style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #080b10;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+svg {
+  display: block;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+.screen {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+
+.screen[hidden] {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+.eyebrow {
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.22px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Application header                                                  */
+/* ------------------------------------------------------------------ */
+
+.appbar {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 20px;
+  background: var(--appbar-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 234px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: var(--brand-radius, 8px);
+  overflow: hidden;
+  box-shadow: var(--brand-shadow, 0 4px 12px rgba(0, 0, 0, 0.25));
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.brand-title {
+  color: var(--text-1);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05px;
+}
+
+.brand-sub {
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.35px;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.nav-item {
+  position: relative;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px;
+  border: 0;
+  background: transparent;
+  color: var(--nav-fg);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-item .icon {
+  opacity: 0.82;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--nav-indicator, var(--accent));
+  opacity: 0;
+}
+
+.nav-item.active {
+  color: var(--nav-active-color);
+  font-weight: 600;
+  background: var(--nav-active-bg, transparent);
+}
+
+.nav-item.active .icon {
+  opacity: 1;
+}
+
+.nav-item.active::after {
+  opacity: 1;
+}
+
+.appbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appbar-chip {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--chip-radius, 999px);
+  background: var(--chip-bg);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.appbar-chip .icon {
+  color: var(--text-3);
+}
+
+.appbar-chip .badge {
+  min-width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.appbar-chip .badge.soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dot.success {
+  color: var(--success);
+}
+
+.dot.accent {
+  color: var(--accent);
+}
+
+.dot.warning {
+  color: var(--warning);
+}
+
+.dot.danger {
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------------ */
+/* Status bar                                                          */
+/* ------------------------------------------------------------------ */
+
+.statusbar {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 18px;
+  border-top: 1px solid var(--border);
+  background: var(--footer-bg);
+  color: var(--text-3);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-item .icon {
+  opacity: 0.75;
+}
+
+.status-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--border-strong);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared controls                                                     */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: var(--btn-radius, var(--radius-sm));
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn .icon {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: var(--accent-shadow, none);
+}
+
+.btn-primary .icon {
+  opacity: 1;
+}
+
+.btn-secondary {
+  background: var(--button-bg);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+.btn-soft {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+
+.btn-sm {
+  height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-lg {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 12.5px;
+}
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--icon-btn-radius, var(--radius-sm));
+  background: var(--button-bg);
+  color: var(--text-2);
+}
+
+.icon-btn.sm {
+  width: 28px;
+  height: 28px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.icon-btn.accent {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.icon-btn.soft {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.search-field {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--field-radius, var(--radius-sm));
+  background: var(--input-bg);
+  color: var(--text-3);
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.search-field input::placeholder {
+  color: var(--text-3);
+  opacity: 0.9;
+}
+
+.select {
+  height: 32px;
+  min-width: 86px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--field-radius, var(--radius-sm));
+  background: var(--button-bg);
+  color: var(--text-1);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.select .icon {
+  color: var(--text-3);
+}
+
+.segmented {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--segment-radius, var(--radius-sm));
+  background: var(--seg-bg);
+}
+
+.segmented button {
+  height: 26px;
+  min-width: 30px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 7px;
+  border: 0;
+  border-radius: calc(var(--segment-radius, var(--radius-sm)) - 2px);
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.segmented button.active {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-fg);
+  box-shadow: var(--seg-active-shadow, none);
+}
+
+.pill {
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pill.success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.pill.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.pill.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pill.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill.neutral {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-color: var(--border-soft);
+}
+
+.pill.plain {
+  padding: 0;
+  background: transparent;
+}
+
+.count-badge {
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card, none);
+}
+
+/* ------------------------------------------------------------------ */
+/* Live preview                                                        */
+/* ------------------------------------------------------------------ */
+
+.live-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.device-rail {
+  flex: 0 0 288px;
+  width: 288px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 15px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.rail-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rail-heading h2 {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.1px;
+}
+
+.rail-heading .icon-btn {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.search-row .search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-row .icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.scan-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 1px 12px;
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.scan-hint .icon {
+  color: var(--text-3);
+}
+
+.scan-hint .scan-link {
+  margin-left: auto;
+}
+
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.device-item {
+  position: relative;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.device-item.selected {
+  background: var(--item-selected-bg);
+  border-color: var(--item-selected-border);
+  box-shadow: var(--item-selected-shadow, none);
+}
+
+.device-item.selected::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  bottom: 11px;
+  left: -2px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.device-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.device-item.selected .device-icon {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.device-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.device-name {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--success);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.device-status.offline {
+  color: var(--text-3);
+}
+
+.device-item.offline .device-name {
+  color: var(--text-2);
+}
+
+.device-item.offline .device-icon {
+  opacity: 0.65;
+}
+
+.rail-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 17px 2px 8px;
+}
+
+.rail-section-head span {
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.device-card {
+  padding: 13px 13px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card, none);
+}
+
+.device-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.device-card-title {
+  color: var(--text-1);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.device-card-sub {
+  margin-top: 3px;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.info-cell.wide {
+  grid-column: 1 / -1;
+}
+
+.info-cell .label {
+  margin-bottom: 2px;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.info-cell .value {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info-cell .value.mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+}
+
+.device-card .btn {
+  width: 100%;
+  height: 34px;
+  margin-top: 12px;
+  font-size: 11.5px;
+}
+
+.device-card .btn .icon {
+  margin-left: 2px;
+}
+
+.rail-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.rail-tip .icon {
+  margin-top: 1px;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.live-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace-toolbar {
+  flex: 0 0 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-context {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.toolbar-context .context-device {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  max-width: 170px;
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  flex: none;
+  background: var(--border-strong);
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.group-label {
+  color: var(--text-3);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.toolbar-action {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.toolbar-action .icon {
+  opacity: 0.9;
+}
+
+.video-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  background: var(--bg);
+}
+
+.video-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.video-tile {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #02060b;
+  border: 1px solid var(--video-border);
+  border-radius: var(--video-radius);
+}
+
+.video-tile.selected {
+  border-color: transparent;
+  outline: 2px solid var(--stage-accent);
+  outline-offset: -2px;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.scene svg {
+  width: 100%;
+  height: 100%;
+}
+
+.video-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 8, 13, 0.12) 0%, transparent 28%, transparent 68%, rgba(2, 7, 11, 0.28) 100%);
+}
+
+.tile-top {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  left: 9px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tile-label {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 6px;
+  background: rgba(4, 10, 15, 0.6);
+  color: #f4f8fb;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(9px);
+}
+
+.tile-label .channel-no {
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.tile-label .status-pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4bd39c;
+  box-shadow: 0 0 0 2px rgba(75, 211, 156, 0.16);
+}
+
+.tile-quality {
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 5px;
+  background: rgba(4, 10, 15, 0.48);
+  color: rgba(244, 248, 251, 0.8);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+
+.tile-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 26px 9px 9px;
+  background: linear-gradient(180deg, transparent 0%, rgba(2, 6, 10, 0.76) 70%);
+  opacity: 0;
+}
+
+.video-tile.selected .tile-controls,
+.video-tile.show-controls .tile-controls {
+  opacity: 1;
+}
+
+.tile-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  color: rgba(239, 247, 252, 0.82);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.tile-meta b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.tile-meta .meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.tile-meta .mono {
+  color: rgba(239, 247, 252, 0.62);
+  font-size: 9.5px;
+}
+
+.tile-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.tile-action {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(8, 14, 20, 0.55);
+  color: #f0f7fc;
+  backdrop-filter: blur(8px);
+}
+
+.tile-action.accent {
+  border-color: transparent;
+  background: var(--stage-accent);
+  color: var(--stage-on-accent);
+}
+
+.tile-offline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(7, 12, 17, 0.56), rgba(5, 9, 13, 0.88));
+  color: #d9e4ed;
+  font-size: 11.5px;
+  text-align: center;
+  backdrop-filter: saturate(0.55) blur(1px);
+  filter: none;
+}
+
+.video-tile.offline .scene {
+  filter: grayscale(0.85) brightness(0.36) saturate(0.4);
+}
+
+.tile-offline-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.tile-offline-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(228, 238, 245, 0.78);
+}
+
+.tile-offline-title {
+  color: #edf4f9;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.tile-offline-note {
+  color: rgba(214, 227, 237, 0.55);
+  font-size: 10px;
+}
+
+.tile-offline .retry {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.075);
+  color: #eff6fb;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.tile-offline + .tile-top .status-pip {
+  background: #8493a1;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Workspace bar                                                       */
+/* ------------------------------------------------------------------ */
+
+.workspace-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.workspace-bar {
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  background: var(--workspace-bar-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.workspace-heading {
+  min-width: 186px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+
+.workspace-heading h1 {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.workspace-heading .slash {
+  color: var(--text-3);
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.workspace-heading .crumb {
+  color: var(--text-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.flow-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.flow-step .num {
+  width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.flow-step.active {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.flow-step.active .num {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.flow-step.done .num {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.flow-line {
+  width: 24px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.workspace-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Query page                                                          */
+/* ------------------------------------------------------------------ */
+
+.query-page {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 18px 18px;
+}
+
+.filter-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 15px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card, none);
+}
+
+.filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.filter-head h2 {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.form-label {
+  display: block;
+  margin: 0 0 5px 1px;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: 0.1px;
+}
+
+.filter-block {
+  margin-bottom: 11px;
+}
+
+.device-picker {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+}
+
+.device-picker .picker-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.device-picker .picker-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.device-picker .picker-name {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-picker .picker-meta {
+  overflow: hidden;
+  margin-top: 1px;
+  color: var(--text-3);
+  font-size: 9.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-picker > .icon {
+  color: var(--text-3);
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.date-field {
+  min-width: 0;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+}
+
+.date-field > .icon {
+  color: var(--text-3);
+}
+
+.date-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.15;
+}
+
+.date-value {
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.date-time {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+
+.quick-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.chip {
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip.active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.calendar {
+  margin-top: 1px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin-bottom: 2px;
+}
+
+.cal-title {
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.cal-title span {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.cal-week,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-week span {
+  height: 23px;
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.cal-day {
+  position: relative;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.cal-day.weekend {
+  color: var(--text-3);
+}
+
+.cal-day.muted {
+  color: var(--text-3);
+  opacity: 0.36;
+}
+
+.cal-day.has-rec::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.cal-day.selected {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  box-shadow: var(--cal-selected-shadow, none);
+}
+
+.cal-day.selected::after {
+  background: var(--text-on-accent);
+  opacity: 0.9;
+}
+
+.cal-day.today:not(.selected) {
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+  color: var(--accent);
+}
+
+.availability {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.avail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.avail-count {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.avail-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.avail-date {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: -0.1px;
+}
+
+.avail-date.active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.avail-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 9px;
+  color: var(--text-3);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.avail-note .icon {
+  flex: none;
+  margin-top: 1px;
+  opacity: 0.8;
+}
+
+.filter-foot {
+  margin-top: auto;
+  padding-top: 11px;
+}
+
+.filter-foot .btn {
+  width: 100%;
+  height: 37px;
+}
+
+.results-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.results-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1px 2px 0;
+}
+
+.results-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.results-title h2 {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.05px;
+}
+
+.results-meta {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.results-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.results-tools .search-field {
+  width: 196px;
+  height: 34px;
+}
+
+.table-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card, none);
+}
+
+.table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.results-table thead th {
+  height: 40px;
+  padding: 0 10px;
+  background: var(--table-head-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.1px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.results-table tbody td {
+  height: 45px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.results-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.results-table tbody tr.selected td {
+  background: var(--row-selected-bg);
+}
+
+.results-table tbody tr.selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.results-table th.check-cell,
+.results-table td.check-cell {
+  width: 40px;
+  padding: 0 0 0 15px;
+}
+
+.checkbox {
+  width: 15px;
+  height: 15px;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: transparent;
+}
+
+.checkbox.checked,
+.checkbox.partial {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.channel-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.channel-mark {
+  width: 3px;
+  height: 15px;
+  flex: none;
+  border-radius: 2px;
+}
+
+.channel-cell.ch1 .channel-mark {
+  background: var(--ch-1);
+}
+
+.channel-cell.ch2 .channel-mark {
+  background: var(--ch-2);
+}
+
+.channel-cell.ch3 .channel-mark {
+  background: var(--ch-3);
+}
+
+.channel-cell.ch4 .channel-mark {
+  background: var(--ch-4);
+}
+
+.channel-cell b {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.time-cell {
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: -0.25px;
+}
+
+.duration-cell {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: -0.1px;
+}
+
+.size-cell {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: -0.1px;
+}
+
+.state-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 10.5px;
+}
+
+.state-cell .dot {
+  width: 5px;
+  height: 5px;
+  color: var(--success);
+}
+
+.selection-bar {
+  flex: 0 0 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-top: 1px solid var(--border);
+  background: var(--selection-bar-bg);
+}
+
+.selection-info {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selection-info .check-circle {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.selection-info strong {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.selection-info .selection-divider {
+  width: 1px;
+  height: 12px;
+  flex: none;
+  background: var(--border-strong);
+}
+
+.selection-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Player page                                                         */
+/* ------------------------------------------------------------------ */
+
+.player-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.stage-shell {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
+  border-radius: var(--stage-radius);
+  box-shadow: var(--stage-shadow, none);
+}
+
+.player-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.player-grid .video-tile {
+  border-radius: calc(var(--video-radius) + 1px);
+}
+
+.transport-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 11px 8px;
+  background: var(--stage-surface);
+  border: 1px solid var(--stage-border);
+  border-radius: var(--stage-chip-radius, 9px);
+}
+
+.transport-row {
+  min-height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.transport-btn {
+  height: 31px;
+  min-width: 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid var(--stage-border);
+  border-radius: var(--stage-chip-radius, 8px);
+  background: var(--stage-control);
+  color: var(--stage-text);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.transport-btn.icon-only {
+  width: 31px;
+  padding: 0;
+}
+
+.transport-btn.primary {
+  padding: 0 12px;
+  border-color: transparent;
+  background: var(--stage-accent);
+  color: var(--stage-on-accent);
+  font-weight: 600;
+}
+
+.transport-btn.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--stage-muted);
+}
+
+.transport-time {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-left: 7px;
+  color: var(--stage-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  white-space: nowrap;
+}
+
+.transport-time .total {
+  color: var(--stage-muted);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: -0.1px;
+}
+
+.transport-speed {
+  height: 31px;
+  min-width: 59px;
+}
+
+.transport-spacer {
+  flex: 1;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 3px 0 1px;
+  color: var(--stage-muted);
+}
+
+.volume-track {
+  position: relative;
+  width: 58px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.volume-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 64%;
+  border-radius: inherit;
+  background: var(--stage-text);
+  opacity: 0.82;
+}
+
+.transport-sep {
+  width: 1px;
+  height: 17px;
+  margin: 0 3px;
+  background: var(--stage-border);
+}
+
+.timeline {
+  position: relative;
+  height: 30px;
+  margin: 0 4px;
+}
+
+.timeline-track,
+.timeline-buffer,
+.timeline-progress {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.timeline-track {
+  right: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.timeline-buffer {
+  width: 72%;
+  background: rgba(255, 255, 255, 0.23);
+}
+
+.timeline-progress {
+  width: 46%;
+  background: var(--stage-accent);
+}
+
+.timeline-event {
+  position: absolute;
+  top: 13px;
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--stage-warning);
+  opacity: 0.9;
+}
+
+.timeline-event.danger {
+  background: var(--stage-danger);
+}
+
+.timeline-handle {
+  position: absolute;
+  top: 14px;
+  left: 46%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--stage-accent-soft);
+  transform: translateX(-50%);
+}
+
+.timeline-tooltip {
+  position: absolute;
+  top: 0;
+  left: 46%;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--stage-text);
+  color: var(--stage-bg);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.timeline-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -1px 1px 0;
+  color: var(--stage-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: -0.1px;
+}
+
+.timeline-labels .buffer-label {
+  color: var(--stage-muted);
+  opacity: 0.75;
+}
+
+.sensors-strip {
+  flex: none;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  background: var(--stage-surface);
+  border: 1px solid var(--stage-border);
+  border-radius: var(--stage-chip-radius, 9px);
+  color: var(--stage-text);
+}
+
+.sensors-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sensors-title .icon {
+  color: var(--stage-muted);
+}
+
+.sensor-values {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 3px;
+}
+
+.sensor-chip {
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--stage-muted);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.sensor-chip b {
+  color: var(--stage-text);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.sensors-expand {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--stage-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.context-panel {
+  flex: 0 0 356px;
+  width: 356px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card, none);
+}
+
+.context-tabs {
+  flex: 0 0 43px;
+  height: 43px;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--context-tabs-bg, transparent);
+}
+
+.context-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.context-tab .icon {
+  opacity: 0.85;
+}
+
+.context-tab.active {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.context-tab.active::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: -1px;
+  left: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.context-tab .tab-count {
+  margin-left: 1px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.context-tabs .icon-btn {
+  margin-left: auto;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+}
+
+.map-wrap {
+  position: relative;
+  flex: 0 0 386px;
+  height: 386px;
+  overflow: hidden;
+  background: #071017;
+}
+
+.map-wrap > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-chip {
+  position: absolute;
+  z-index: 2;
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 7px;
+  background: rgba(5, 12, 18, 0.77);
+  color: #e7f0f5;
+  font-size: 9.5px;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(9px);
+}
+
+.map-chip.top-left {
+  top: 10px;
+  left: 10px;
+}
+
+.map-chip.top-right {
+  top: 10px;
+  right: 10px;
+}
+
+.map-chip.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  gap: 10px;
+  background: rgba(5, 12, 18, 0.7);
+}
+
+.map-chip.bottom-right {
+  right: 10px;
+  bottom: 10px;
+}
+
+.map-chip .icon {
+  color: #d4e1e9;
+  opacity: 0.86;
+}
+
+.map-chip .pipe {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(231, 240, 245, 0.72);
+  font-size: 8.5px;
+}
+
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.legend-dot.start {
+  background: #46cf96;
+}
+
+.legend-dot.played {
+  background: var(--map-accent);
+}
+
+.legend-dot.alarm {
+  background: #f2b25a;
+}
+
+.map-north {
+  position: absolute;
+  z-index: 2;
+  top: 46px;
+  right: 12px;
+  color: rgba(222, 235, 243, 0.55);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  text-align: center;
+}
+
+.map-north::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0 auto 3px;
+  border-right: 4px solid transparent;
+  border-bottom: 8px solid rgba(222, 235, 243, 0.55);
+  border-left: 4px solid transparent;
+}
+
+.events {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 11px 14px 9px;
+  background: var(--surface);
+}
+
+.events-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.events-head h3 {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.events-head .count {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-row {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.event-row:first-child {
+  border-top: 0;
+}
+
+.event-time {
+  flex: none;
+  width: 42px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: -0.1px;
+}
+
+.event-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-title {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-meta {
+  overflow: hidden;
+  margin-top: 1px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-icon {
+  width: 25px;
+  height: 25px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.event-icon.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.event-icon.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.event-icon.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.events-foot {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.events-foot .text-btn {
+  font-size: 10px;
+}
+
+/* Dummy switch views via URL */
+.view-switch {
+  display: none;
+}
+
+:root {
+  --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --bg: #0b0f14;
+  --appbar-bg: #0d1219;
+  --sidebar-bg: #0d1219;
+  --workspace-bar-bg: #0b0f14;
+  --toolbar-bg: #0e141b;
+  --footer-bg: #0d1219;
+  --selection-bar-bg: #0f161f;
+
+  --surface: #111821;
+  --surface-2: #16202b;
+  --surface-3: #1b2735;
+  --input-bg: #0c1219;
+  --seg-bg: #0c1219;
+  --table-head-bg: rgba(255, 255, 255, 0.022);
+  --row-selected-bg: rgba(92, 157, 255, 0.085);
+  --border: rgba(216, 230, 244, 0.085);
+  --border-strong: rgba(216, 230, 244, 0.145);
+  --border-soft: rgba(216, 230, 244, 0.052);
+
+  --text-1: #e8eef5;
+  --text-2: #a4b0bf;
+  --text-3: #738195;
+
+  --accent: #5c9dff;
+  --accent-hover: #77aeff;
+  --accent-soft: rgba(92, 157, 255, 0.13);
+  --accent-border: rgba(92, 157, 255, 0.28);
+  --text-on-accent: #071321;
+  --accent-shadow: 0 4px 14px rgba(59, 130, 246, 0.2);
+  --success: #45c58a;
+  --success-soft: rgba(69, 197, 138, 0.12);
+  --warning: #ecb45a;
+  --warning-soft: rgba(236, 180, 90, 0.13);
+  --danger: #f2777a;
+  --danger-soft: rgba(242, 119, 122, 0.13);
+
+  --chip-bg: rgba(255, 255, 255, 0.025);
+  --button-bg: rgba(255, 255, 255, 0.04);
+  --brand-radius: 8px;
+  --brand-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+  --chip-radius: 999px;
+  --btn-radius: 6px;
+  --icon-btn-radius: 6px;
+  --field-radius: 6px;
+  --segment-radius: 6px;
+  --seg-active-bg: #223850;
+  --seg-active-fg: #eaf2ff;
+  --seg-active-shadow: none;
+
+  --nav-fg: #8e9bad;
+  --nav-active-color: #edf4ff;
+  --nav-active-bg: transparent;
+  --nav-indicator: #5c9dff;
+
+  --item-selected-bg: rgba(92, 157, 255, 0.105);
+  --item-selected-border: rgba(92, 157, 255, 0.24);
+  --item-selected-shadow: none;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 9px;
+  --shadow-card: none;
+  --cal-selected-shadow: 0 0 0 3px rgba(92, 157, 255, 0.16);
+
+  --video-border: rgba(255, 255, 255, 0.085);
+  --video-radius: 4px;
+  --stage-bg: #05090e;
+  --stage-surface: #0b131b;
+  --stage-control: #121d27;
+  --stage-border: rgba(255, 255, 255, 0.085);
+  --stage-text: #edf4f9;
+  --stage-muted: #8d9faf;
+  --stage-accent: #6caeff;
+  --stage-on-accent: #061120;
+  --stage-accent-soft: rgba(108, 174, 255, 0.25);
+  --stage-warning: #f1b55f;
+  --stage-danger: #ff858c;
+  --stage-chip-radius: 8px;
+  --stage-radius: 6px;
+  --stage-shadow: none;
+
+  --ch-1: #6caeff;
+  --ch-2: #4bcf97;
+  --ch-3: #ecb45a;
+  --ch-4: #b292ff;
+  --map-accent: #6caeff;
+}
+
+  </style>
+</head>
+<body>
+  
+  <div class="screen" data-view="live">
+    
+  <header class="appbar">
+    <div class="brand">
+      <div class="brand-mark"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7db5ff"/><stop offset="0.52" stop-color="#4d8cf2"/><stop offset="1" stop-color="#2f63c8"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#brand-bg)"/><rect x="6.8" y="6.8" width="7.2" height="7.2" rx="1.6" fill="#ffffff" fill-opacity=".96"/><rect x="16.2" y="6.8" width="9" height="7.2" rx="1.6" fill="#ffffff" fill-opacity=".34"/><rect x="6.8" y="16.2" width="7.2" height="9" rx="1.6" fill="#ffffff" fill-opacity=".34"/><path d="M17.7 16.2 25 20.6l-7.3 4.6z" fill="#ffffff" fill-opacity=".96"/><circle cx="20.7" cy="10.4" r="1.25" fill="#ffffff" fill-opacity=".92"/></svg></div>
+      <div class="brand-copy">
+        <div class="brand-title">DvrMangerTool</div>
+        <div class="brand-sub">车载 DVR 工作台</div>
+      </div>
+    </div>
+    <nav class="primary-nav" aria-label="一级工作区">
+      <div class="nav-item active"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg><span>实时预览</span></div><div class="nav-item"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.1"/><path d="M3.5 3.5v4.6h4.6"/><path d="M10.2 8.7l5.4 3.3-5.4 3.3z" fill="currentColor" stroke="none"/></svg><span>在线回放</span></div><div class="nav-item"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 13.2h18"/><path d="M6.8 16.5h3.2"/><circle cx="16.2" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg><span>本地回放</span></div>
+    </nav>
+    <div class="appbar-right">
+      <span class="appbar-chip"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg><span>2 台设备在线</span></span>
+      <span class="appbar-chip"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2"/><path d="m7.5 10.6 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg><span>导出任务</span><span class="badge">1</span></span>
+      <span class="appbar-chip"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5 6.1v5.1c0 4.1 2.7 7.6 7 9.6 4.3-2 7-5.5 7-9.6V6.1z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.2"/></svg><span>管理员</span></span>
+    </div>
+  </header>
+    <main class="live-layout">
+      
+  <aside class="device-rail">
+    <div class="rail-heading">
+      <h2>设备</h2>
+      <span class="count-badge">3</span>
+      <button class="icon-btn" type="button" aria-label="添加设备"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div class="search-row">
+      <label class="search-field">
+        <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+        <input type="text" placeholder="搜索设备名 / IP" readonly>
+      </label>
+      <button class="icon-btn" type="button" aria-label="扫描局域网"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.8A1.8 1.8 0 0 1 5.8 4H9M15 4h3.2A1.8 1.8 0 0 1 20 5.8V9M20 15v3.2a1.8 1.8 0 0 1-1.8 1.8H15M9 20H5.8A1.8 1.8 0 0 1 4 18.2V15"/><circle cx="12" cy="12" r="2.4"/><path d="M12 8.8V7M12 17v-1.8M8.8 12H7M17 12h-1.8"/></svg></button>
+    </div>
+    <div class="scan-hint">
+      <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.8A1.8 1.8 0 0 1 5.8 4H9M15 4h3.2A1.8 1.8 0 0 1 20 5.8V9M20 15v3.2a1.8 1.8 0 0 1-1.8 1.8H15M9 20H5.8A1.8 1.8 0 0 1 4 18.2V15"/><circle cx="12" cy="12" r="2.4"/><path d="M12 8.8V7M12 17v-1.8M8.8 12H7M17 12h-1.8"/></svg>
+      <span>局域网扫描 · 端口 5677</span>
+      <span class="text-btn scan-link">重新扫描 <svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span>
+    </div>
+    <div class="device-list">
+      
+  <div class="device-item selected">
+    <div class="device-icon"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8 20h8M12 16.5V20"/><circle cx="7" cy="9" r="1" fill="currentColor" stroke="none"/><path d="M11.2 9.2h5.3M7 12.3h9.5"/></svg></div>
+    <div class="device-copy">
+      <div class="device-name">苏A·8K327 车载终端</div>
+      <div class="device-meta">192.168.1.108 · 4 通道</div>
+    </div>
+    <span class="device-status">
+      <span class="dot success"></span><span>在线</span>
+    </span>
+  </div>
+      
+  <div class="device-item">
+    <div class="device-icon"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8 20h8M12 16.5V20"/><circle cx="7" cy="9" r="1" fill="currentColor" stroke="none"/><path d="M11.2 9.2h5.3M7 12.3h9.5"/></svg></div>
+    <div class="device-copy">
+      <div class="device-name">沪B·7M210 测试终端</div>
+      <div class="device-meta">192.168.1.132 · 4 通道</div>
+    </div>
+    <span class="device-status">
+      <span class="dot success"></span><span>在线</span>
+    </span>
+  </div>
+      
+  <div class="device-item offline">
+    <div class="device-icon"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8 20h8M12 16.5V20"/><circle cx="7" cy="9" r="1" fill="currentColor" stroke="none"/><path d="M11.2 9.2h5.3M7 12.3h9.5"/></svg></div>
+    <div class="device-copy">
+      <div class="device-name">车库备用机</div>
+      <div class="device-meta">192.168.1.164 · 2 通道</div>
+    </div>
+    <span class="device-status offline">
+      <span>离线</span>
+    </span>
+  </div>
+    </div>
+    <div class="rail-section-head">
+      <span>当前设备</span>
+      <span class="text-btn">设备详情 <svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="device-card">
+      <div class="device-card-head">
+        <div>
+          <div class="device-card-title">苏A·8K327 车载终端</div>
+          <div class="device-card-sub">车载硬盘录像终端 · 4 路输入</div>
+        </div>
+        <span class="pill success"><span class="dot success"></span>在线</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-cell">
+    <div class="label">设备型号</div>
+    <div class="value">DS-M5504</div>
+  </div>
+        <div class="info-cell">
+    <div class="label">视频通道</div>
+    <div class="value">4 路</div>
+  </div>
+        <div class="info-cell">
+    <div class="label">软件版本</div>
+    <div class="value">V3.2.18</div>
+  </div>
+        <div class="info-cell">
+    <div class="label">硬件版本</div>
+    <div class="value">H1.2</div>
+  </div>
+        <div class="info-cell">
+    <div class="label">IP 地址</div>
+    <div class="value mono">192.168.1.108</div>
+  </div>
+        <div class="info-cell">
+    <div class="label">设备 ID</div>
+    <div class="value mono">DR-8K327</div>
+  </div>
+      </div>
+      <button class="btn btn-soft" type="button"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.1"/><path d="M3.5 3.5v4.6h4.6"/><path d="M10.2 8.7l5.4 3.3-5.4 3.3z" fill="currentColor" stroke="none"/></svg>查看该设备录像 <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15"/><path d="m14 6.5 5.5 5.5-5.5 5.5"/></svg></button>
+    </div>
+    <div class="rail-tip">
+      <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.3"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg>
+      <span>可在在线回放中按日期查看该设备的录像片段。</span>
+    </div>
+  </aside>
+      <section class="live-main">
+        <div class="workspace-toolbar">
+          <div class="toolbar-context">
+            <span class="context-device"><span class="dot success"></span><span>苏A·8K327</span></span>
+            <span class="pill accent"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg>实时预览</span>
+          </div>
+          <span class="toolbar-divider"></span>
+          <div class="tool-group">
+            <span class="group-label">分格</span>
+            <div class="segmented">
+              <button type="button" class="">1</button>
+              <button type="button" class="active">4</button>
+              <button type="button" class="">9</button>
+              <button type="button" class="">16</button>
+            </div>
+          </div>
+          <span class="toolbar-divider"></span>
+          <div class="tool-group">
+            <span class="group-label">码流</span>
+            <span class="select">主码流 <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-actions">
+            <button class="toolbar-action" type="button"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7.6h2.9l1.3-2h6.8l1.3 2h3.3A1.7 1.6 0 0 1 21.5 9v9.4a1.7 1.6 0 0 1-1.7 1.6H4.2a1.7 1.6 0 0 1-1.7-1.6V9.2a1.7 1.6 0 0 1 1.7-1.6Z"/><circle cx="12" cy="13.3" r="3.5"/></svg>抓拍</button>
+            <button class="toolbar-action" type="button"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v16l-5.5-3.7-5.5 3.7z"/></svg>关键帧</button>
+            <button class="toolbar-action" type="button"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5H4A.5.5 0 0 0 3.5 4v4.5M15.5 3.5H20a.5.5 0 0 1 .5.5v4.5M20.5 15.5V20a.5.5 0 0 1-.5.5h-4.5M8.5 20.5H4a.5.5 0 0 1-.5-.5v-4.5"/></svg>全屏</button>
+            <button class="toolbar-action" type="button" aria-label="更多"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+            <button class="toolbar-action" type="button" aria-label="参数配置"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M16.5 7H20M4 17h2.5M11 17h9"/><circle cx="14.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/></svg></button>
+          </div>
+        </div>
+        <div class="video-stage">
+          <div class="video-grid">
+            
+  <div class="video-tile selected show-controls">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky-v100" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2D435B"/>
+        <stop offset=".48" stop-color="#73899B"/>
+        <stop offset=".82" stop-color="#BFC4BE"/>
+        <stop offset="1" stop-color="#E2D7BF"/>
+      </linearGradient>
+      <linearGradient id="road-v100" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#404A50"/>
+        <stop offset=".4" stop-color="#343E45"/>
+        <stop offset="1" stop-color="#1E252B"/>
+      </linearGradient>
+      <linearGradient id="haze-v100" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#D7D2C2" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#D7D2C2" stop-opacity=".47"/>
+        <stop offset="1" stop-color="#C5C9C8" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="glow-v100" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FBE5B8" stop-opacity=".62"/>
+        <stop offset=".42" stop-color="#F6D9A3" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#F6D9A3" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="450" fill="#50616D"/>
+    <rect width="800" height="246" fill="url(#sky-v100)"/>
+    <circle cx="590" cy="124" r="124" fill="url(#glow-v100)"/>
+    <g fill="#4C5E6B" opacity=".78">
+      <path d="M0 204 66 179 116 185 174 158 225 170 284 148 338 181 394 172 452 192 521 168 585 182 650 164 710 188 761 180 800 191V232H0Z"/>
+    </g>
+    <g fill="#3D4D59" opacity=".9">
+      <path d="M0 230V195l22-15 18 7 9 13 18-8 18 12 21-4 14 16 47-2v28H0Z"/>
+      <path d="M657 233v-16l14-13 17 8 12-11 16 11 20-4 14 12 27-7 23 13v26H657Z"/>
+      <rect x="202" y="196" width="25" height="47" rx="2"/>
+      <rect x="562" y="202" width="34" height="36" rx="2"/>
+      <rect x="700" y="190" width="20" height="52" rx="2"/>
+    </g>
+    <g fill="#3C4A52" opacity=".72">
+      <path d="M0 242c38-28 58-16 67-9 18-24 35-30 54-6 17-22 34-24 44 0 14-22 30-24 39 3 22-25 36-19 46 5v35H0Z"/>
+      <path d="M800 239c-32-25-51-15-61-4-16-25-34-24-49-2-18-22-34-16-43 5-14-18-28-19-38 1-11-12-23-11-28 4v29h219Z"/>
+    </g>
+    <rect x="0" y="226" width="800" height="30" fill="url(#haze-v100)"/>
+    <rect y="238" width="800" height="212" fill="#4D5758"/>
+    <path d="M0 450V311L223 255 275 238H525l52 17 223 56v139Z" fill="#51615F" opacity=".8"/>
+    <path d="M0 450 275 238H525L800 450Z" fill="url(#road-v100)"/>
+    <path d="M0 450 275 238" stroke="#242D33" stroke-width="5" opacity=".8"/>
+    <path d="M800 450 525 238" stroke="#242D33" stroke-width="5" opacity=".8"/>
+    <polygon points="280.65,238 281.85,238 22,450 18,450" fill="#D5DDDE" fill-opacity=".8"/>
+    <polygon points="518.15,238 519.35,238 782,450 778,450" fill="#D5DDDE" fill-opacity=".8"/>
+    <polygon points="353.77421383647794,246 355.974213836478,246 352.9650943396227,254 349.86509433962266,254" fill="#CFD8D9"/><polygon points="345.67358490566033,263 349.3735849056604,263 344.75251572327045,276 339.0525157232704,276" fill="#CFD8D9"/><polygon points="332.51666666666665,291 338.3166666666666,291 329.87169811320746,314 321.0716981132075,314" fill="#CFD8D9"/><polygon points="312.8562893081761,333 321.65628930817604,333 308.5226415094339,368 295.72264150943397,368" fill="#CFD8D9"/><polygon points="283.18333333333334,397 295.9833333333333,397 276.7314465408804,448 258.33144654088045,448" fill="#CFD8D9"/>
+    <polygon points="444.02578616352196,246 446.225786163522,246 450.1349056603774,254 447.0349056603774,254" fill="#CFD8D9"/><polygon points="450.62641509433956,263 454.3264150943396,263 460.9474842767296,276 455.24748427672955,276" fill="#CFD8D9"/><polygon points="461.68333333333334,291 467.4833333333333,291 478.9283018867924,314 470.1283018867924,314" fill="#CFD8D9"/><polygon points="478.3437106918239,333 487.14371069182386,333 504.2773584905659,368 491.47735849056596,368" fill="#CFD8D9"/><polygon points="504.01666666666665,397 516.8166666666666,397 541.6685534591195,448 523.2685534591194,448" fill="#CFD8D9"/>
+    <g opacity=".46" fill="#DCE4E4">
+      <polygon points="266,450 273,450 272,410 267,410"/>
+      <polygon points="527,450 534,450 529,396 524,398"/>
+      <polygon points="341,286 344,286 343,272 341,273"/>
+      <polygon points="456,286 459,286 457,272 455,273"/>
+    </g>
+    <!-- Overhead sign gantry -->
+    <g opacity=".92">
+      <rect x="251" y="148" width="5" height="88" rx="1.5" fill="#27333C"/>
+      <rect x="544" y="148" width="5" height="88" rx="1.5" fill="#27333C"/>
+      <rect x="243" y="139" width="314" height="6" rx="2" fill="#2D3A43"/>
+      <rect x="316" y="111" width="168" height="58" rx="4" fill="#1F5048" stroke="#D6E1D7" stroke-opacity=".58" stroke-width="1.5"/>
+      <rect x="327" y="124" width="42" height="24" rx="2" fill="#E7EFE8" fill-opacity=".9"/>
+      <text x="348" y="141" text-anchor="middle" font-size="13" font-weight="700" font-family="Segoe UI, Arial, sans-serif" fill="#24574F">G42</text>
+      <text x="384" y="135" font-size="11" font-weight="600" font-family="Microsoft YaHei UI, sans-serif" fill="#F3F8F3">南京   12 km</text>
+      <text x="384" y="152" font-size="10" font-family="Microsoft YaHei UI, sans-serif" fill="#D4E6DB" fill-opacity=".86">无锡   48 km</text>
+      <path d="M454 148h18M462 142l6 6-6 6" stroke="#EAF3EA" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Cars ahead -->
+    <g opacity=".7">
+      <ellipse cx="318" cy="275" rx="17" ry="3" fill="#11181D"/>
+      <rect x="303" y="260" width="30" height="15" rx="5" fill="#25343E"/>
+      <path d="M308 261 311 253h15l4 8Z" fill="#314653"/>
+      <rect x="305" y="267" width="5" height="3" rx="1" fill="#B95550"/>
+      <rect x="326" y="267" width="5" height="3" rx="1" fill="#B95550"/>
+    </g>
+    <g>
+      <ellipse cx="549" cy="335" rx="55" ry="7" fill="#10171C" opacity=".6"/>
+      <rect x="503" y="292" width="94" height="40" rx="14" fill="#1B2731"/>
+      <path d="M516 295 525 277c2-5 8-7 13-7h27c6 0 11 2 14 7l10 18Z" fill="#2A3C49"/>
+      <path d="M526 292 533 281h35l8 11Z" fill="#6E8796" fill-opacity=".78"/>
+      <path d="M504 302h92" stroke="#3E525F" stroke-width="2" opacity=".72"/>
+      <rect x="508" y="307" width="21" height="9" rx="4" fill="#F16C68"/>
+      <rect x="571" y="307" width="21" height="9" rx="4" fill="#F16C68"/>
+      <circle cx="518" cy="311" r="12" fill="#F16C68" opacity=".16"/>
+      <circle cx="582" cy="311" r="12" fill="#F16C68" opacity=".16"/>
+      <rect x="536" y="321" width="28" height="5" rx="2" fill="#A9B5BA" opacity=".55"/>
+      <path d="M518 329v6" stroke="#0D1317" stroke-width="5" stroke-linecap="round"/>
+      <path d="M582 329v6" stroke="#0D1317" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- Roadside delineators -->
+    <g fill="#B9BFBB" opacity=".6">
+      <rect x="219" y="291" width="4" height="24" rx="1"/>
+      <rect x="171" y="309" width="6" height="34" rx="1.5"/>
+      <rect x="105" y="340" width="8" height="46" rx="2"/>
+      <rect x="579" y="291" width="4" height="24" rx="1"/>
+      <rect x="626" y="309" width="6" height="34" rx="1.5"/>
+      <rect x="692" y="340" width="8" height="46" rx="2"/>
+    </g>
+    <rect x="0" y="375" width="800" height="75" fill="url(#haze-v100)" opacity=".16"/>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH01</span><span>前视</span>
+      </span>
+      <span class="tile-quality">1080P</span>
+    </div>
+    <div class="tile-controls">
+          <div class="tile-meta">
+            <b>CH01 前视</b><span class="meta-dot"></span>
+            <span class="mono">14:06:32</span><span class="meta-dot"></span>
+            <span>1080P · 25 fps</span>
+          </div>
+          <div class="tile-actions">
+            <button class="tile-action accent" type="button" aria-label="暂停"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.8" y="5.2" width="3.7" height="13.6" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5.2" width="3.7" height="13.6" rx="1" fill="currentColor" stroke="none"/></svg></button>
+            <button class="tile-action" type="button" aria-label="静音"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.4h3.7l4.5-3.8v12.8l-4.5-3.8H3.5z"/><path d="m15.6 9.3 5 5.4M20.6 9.3l-5 5.4"/></svg></button>
+            <button class="tile-action" type="button" aria-label="抓拍"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7.6h2.9l1.3-2h6.8l1.3 2h3.3A1.7 1.6 0 0 1 21.5 9v9.4a1.7 1.6 0 0 1-1.7 1.6H4.2a1.7 1.6 0 0 1-1.7-1.6V9.2a1.7 1.6 0 0 1 1.7-1.6Z"/><circle cx="12" cy="13.3" r="3.5"/></svg></button>
+            <button class="tile-action" type="button" aria-label="放大"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5H4A.5.5 0 0 0 3.5 4v4.5M15.5 3.5H20a.5.5 0 0 1 .5.5v4.5M20.5 15.5V20a.5.5 0 0 1-.5.5h-4.5M8.5 20.5H4a.5.5 0 0 1-.5-.5v-4.5"/></svg></button>
+          </div>
+        </div>
+  </div>
+            
+  <div class="video-tile">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="csky-v101" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4E6B84"/>
+        <stop offset=".55" stop-color="#A0B2BE"/>
+        <stop offset="1" stop-color="#E2D7BE"/>
+      </linearGradient>
+      <linearGradient id="cdash-v101" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#24323D"/>
+        <stop offset=".45" stop-color="#151F27"/>
+        <stop offset="1" stop-color="#0C1218"/>
+      </linearGradient>
+      <linearGradient id="cscreen-v101" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#183B4D"/>
+        <stop offset=".6" stop-color="#102735"/>
+        <stop offset="1" stop-color="#0A1821"/>
+      </linearGradient>
+      <radialGradient id="cglow-v101" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#8BD7FF" stop-opacity=".48"/>
+        <stop offset="1" stop-color="#8BD7FF" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="cclip-v101">
+        <path d="M106 40C196 25 604 25 694 40L678 242C588 259 212 259 122 242Z"/>
+      </clipPath>
+    </defs>
+    <rect width="800" height="450" fill="#111A21"/>
+    <g clip-path="url(#cclip-v101)">
+      <rect x="80" y="15" width="640" height="255" fill="url(#csky-v101)"/>
+      <circle cx="580" cy="126" r="68" fill="#FFF0C9" opacity=".21"/>
+      <path d="M70 222 162 196 245 207 325 182 399 199 478 185 568 203 657 184 740 207V265H70Z" fill="#6A7C86" opacity=".72"/>
+      <path d="M70 239 790 239V280H70Z" fill="#6F7B78"/>
+      <path d="m384 218 281 80H148L384 218Z" fill="#3C464D"/>
+      <path d="M388 218 358 297H384L388 218ZM388 218 428 297H404L388 218Z" fill="#E6E9E0" opacity=".65"/>
+      <path d="m324 254 118 0" stroke="#D9DEDA" stroke-width="2" opacity=".58"/>
+      <g opacity=".76">
+        <rect x="436" y="231" width="38" height="19" rx="6" fill="#283B48"/>
+        <path d="M442 232 447 224h16l5 8Z" fill="#344E5F"/>
+        <rect x="439" y="240" width="8" height="4" rx="2" fill="#E06C63"/>
+        <rect x="463" y="240" width="8" height="4" rx="2" fill="#E06C63"/>
+      </g>
+      <path d="M92 42C198 26 604 26 706 42" stroke="#9FB3C0" stroke-width="7" opacity=".2" fill="none"/>
+    </g>
+    <path d="M0 0h82l65 46 18 214 38 190H0Z" fill="#1A2630"/>
+    <path d="M800 0h-82l-65 46-18 214-38 190h203Z" fill="#1A2630"/>
+    <path d="M82 0h48l50 38 14 211-41 201H64l42-193-18-207Z" fill="#111A21"/>
+    <path d="M718 0h-48l-50 38-14 211 41 201h89l-42-193 18-207Z" fill="#111A21"/>
+    <path d="M104 41C198 26 602 26 696 41L680 243C592 260 208 260 120 243Z" fill="none" stroke="#344752" stroke-width="5"/>
+    <path d="M0 0h800v30c-172-12-268 14-400 8-135 7-253-19-400-7Z" fill="#0E161C"/>
+    <g>
+      <rect x="348" y="16" width="104" height="25" rx="9" fill="#0B1116" stroke="#2A3943" stroke-width="2"/>
+      <rect x="354" y="20" width="92" height="16" rx="6" fill="#526F81" opacity=".56"/>
+      <rect x="53" y="11" width="132" height="27" rx="12" fill="#1D2932"/>
+      <rect x="615" y="11" width="132" height="27" rx="12" fill="#1D2932"/>
+    </g>
+    <path d="M0 275C148 261 282 283 402 280 526 277 654 263 800 278V450H0Z" fill="url(#cdash-v101)"/>
+    <path d="M0 275C148 261 282 283 402 280 526 277 654 263 800 278" fill="none" stroke="#3C4C58" stroke-width="2.5" opacity=".65"/>
+    <path d="M48 275c137-10 232 5 341 4" fill="none" stroke="#536671" stroke-width="1.5" opacity=".35"/>
+    <ellipse cx="249" cy="298" rx="122" ry="38" fill="url(#cglow-v101)" opacity=".36"/>
+    <rect x="171" y="283" width="155" height="55" rx="18" fill="#081015" stroke="#263A47" stroke-width="2"/>
+    <path d="M201 316a45 45 0 0 1 44-35M265 315a26 26 0 0 0-20-26" stroke="#4BC2BE" stroke-width="4" fill="none" stroke-linecap="round" opacity=".66"/>
+    <path d="M284 324h25" stroke="#D8A367" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <g>
+      <circle cx="247" cy="373" r="111" fill="none" stroke="#2A3540" stroke-width="19"/>
+      <circle cx="247" cy="373" r="103" fill="none" stroke="#3C4853" stroke-width="2" opacity=".75"/>
+      <circle cx="247" cy="373" r="97" fill="none" stroke="#0D141A" stroke-width="6"/>
+      <path d="M168 416 217 379M326 416 277 379M247 361v-88" stroke="#27333D" stroke-width="19" stroke-linecap="round"/>
+      <path d="M180 411 221 380M314 411 273 380" stroke="#4B5964" stroke-width="2" opacity=".6"/>
+      <circle cx="247" cy="369" r="39" fill="#1A242D" stroke="#3A4853" stroke-width="3"/>
+      <circle cx="247" cy="369" r="20" fill="#10181F" stroke="#2D3A44" stroke-width="2"/>
+      <path d="m237 369 7-10 8 9-7 10Z" fill="#5B7383" opacity=".75"/>
+    </g>
+    <g>
+      <rect x="423" y="282" width="169" height="112" rx="18" fill="#071117" stroke="#263844" stroke-width="2.5"/>
+      <rect x="432" y="291" width="151" height="94" rx="11" fill="url(#cscreen-v101)"/>
+      <path d="M444 364c23-6 31-24 49-23 19 1 26-14 43-23 12-7 22-6 34-17" stroke="#67D5D0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M444 364c23-6 31-24 49-23 19 1 26-14 43-23 12-7 22-6 34-17" stroke="#C6FFF8" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".65"/>
+      <circle cx="444" cy="364" r="5" fill="#72E1AC"/>
+      <circle cx="570" cy="301" r="5" fill="#F58D8A"/>
+      <path d="M448 310h28M448 320h16" stroke="#B6DDE8" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+      <circle cx="548" cy="318" r="5" fill="#E9B266" opacity=".86"/>
+      <circle cx="539" cy="318" r="5" fill="#E9B266" opacity=".55"/>
+      <circle cx="530" cy="318" r="5" fill="#E9B266" opacity=".3"/>
+      <path d="M444 373h121" stroke="#7B9EAC" stroke-width="2" opacity=".23"/>
+    </g>
+    <g opacity=".8">
+      <rect x="428" y="407" width="157" height="17" rx="8" fill="#0B1319"/>
+      <circle cx="446" cy="415" r="2.2" fill="#E8A263" opacity=".8"/>
+      <circle cx="480" cy="415" r="2.2" fill="#6E8C9D"/>
+      <circle cx="510" cy="415" r="2.2" fill="#6E8C9D"/>
+      <circle cx="542" cy="415" r="2.2" fill="#6E8C9D"/>
+      <rect x="561" y="412" width="15" height="6" rx="3" fill="#506E80"/>
+    </g>
+    <path d="M0 408c117-13 179 6 280 3" stroke="#2F424E" stroke-width="2" fill="none" opacity=".5"/>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH02</span><span>驾驶室</span>
+      </span>
+      <span class="tile-quality">1080P</span>
+    </div>
+    
+  </div>
+            
+  <div class="video-tile offline">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rsky-v102" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#17283C"/>
+        <stop offset=".45" stop-color="#41576E"/>
+        <stop offset=".78" stop-color="#8C8587"/>
+        <stop offset="1" stop-color="#C69172"/>
+      </linearGradient>
+      <linearGradient id="rwet-v102" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D454D"/>
+        <stop offset=".4" stop-color="#29333B"/>
+        <stop offset="1" stop-color="#111A21"/>
+      </linearGradient>
+      <radialGradient id="rhead-v102" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFF4D8" stop-opacity="1"/>
+        <stop offset=".18" stop-color="#FFE9BB" stop-opacity=".82"/>
+        <stop offset=".48" stop-color="#FFDDA2" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#FFDDA2" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rlamp-v102" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFDBA2" stop-opacity=".82"/>
+        <stop offset=".25" stop-color="#FFCF8D" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#FFCF8D" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="rhaze-v102" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B3A6B0" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#B3A6B0" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#C9A598" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="rblur-v102" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="11"/>
+      </filter>
+    </defs>
+    <rect width="800" height="450" fill="#202A34"/>
+    <rect width="800" height="268" fill="url(#rsky-v102)"/>
+    <circle cx="215" cy="234" r="94" fill="url(#rlamp-v102)"/>
+    <circle cx="215" cy="234" r="30" fill="#FFD79E" opacity=".38"/>
+    <g fill="#314252" opacity=".9">
+      <path d="M0 225V174l36 17 28-18 22 14 36-21 34 30 30-10 26 16 40-24 32 30v43H0Z"/>
+      <path d="M496 236v-32l23-23 26 11 27-26 28 15 39-22 32 28 28-13 37 19 24-11 40 20v41H496Z"/>
+    </g>
+    <g fill="#D5A377" opacity=".36">
+      <rect x="68" y="178" width="8" height="14" rx="1"/>
+      <rect x="98" y="170" width="8" height="20" rx="1"/>
+      <rect x="164" y="181" width="7" height="11" rx="1"/>
+      <rect x="578" y="186" width="8" height="12" rx="1"/>
+      <rect x="634" y="175" width="8" height="23" rx="1"/>
+      <rect x="716" y="180" width="7" height="14" rx="1"/>
+    </g>
+    <g fill="#25333E">
+      <path d="M0 263c31-27 58-32 82-9 17-37 47-40 62-6 28-35 54-32 70 8v20H0Z"/>
+      <path d="M800 262c-28-23-55-27-76-6-20-35-53-31-65-2-24-32-52-25-64 10v19h205Z"/>
+    </g>
+    <rect y="240" width="800" height="48" fill="url(#rhaze-v102)"/>
+    <rect y="262" width="800" height="188" fill="url(#rwet-v102)"/>
+    <path d="M0 450 328 262H472L800 450Z" fill="url(#rwet-v102)"/>
+    <path d="M0 450 328 262" stroke="#131B22" stroke-width="6" opacity=".8"/>
+    <path d="M800 450 472 262" stroke="#131B22" stroke-width="6" opacity=".8"/>
+    <g fill="#D6DEE2" opacity=".7">
+      <polygon points="0,450 8,450 338,262 331,262"/>
+      <polygon points="792,450 800,450 469,262 462,262"/>
+      <polygon points="384,450 391,450 398,262 392,262"/>
+      <polygon points="409,450 416,450 402,262 396,262"/>
+    </g>
+    <g fill="#D7DDE0" opacity=".65">
+      <polygon points="371,324 390,324 389,311 372,312"/>
+      <polygon points="359,371 397,371 395,353 362,354"/>
+      <polygon points="424,371 392,370 394,352 427,353"/>
+      <polygon points="342,445 424,445 413,407 359,408"/>
+    </g>
+    <g filter="url(#rblur-v102)" opacity=".42">
+      <path d="M78 267v166" stroke="#D8B690" stroke-width="12"/>
+      <path d="M706 266v166" stroke="#D8B690" stroke-width="10"/>
+      <path d="M537 352v90" stroke="#FFCF8D" stroke-width="9"/>
+      <path d="M570 355v84" stroke="#FFCF8D" stroke-width="8"/>
+    </g>
+    <!-- Street lamps -->
+    <g>
+      <path d="M79 266V84q0-9 9-9h25" fill="none" stroke="#1C2933" stroke-width="4" opacity=".85"/>
+      <circle cx="114" cy="76" r="31" fill="url(#rlamp-v102)"/>
+      <circle cx="114" cy="76" r="4" fill="#FFD699" opacity=".85"/>
+      <path d="M706 267V104q0-9-9-9h-20" fill="none" stroke="#1C2933" stroke-width="4" opacity=".85"/>
+      <circle cx="677" cy="96" r="28" fill="url(#rlamp-v102)"/>
+      <circle cx="677" cy="96" r="4" fill="#FFD699" opacity=".8"/>
+    </g>
+    <g>
+      <ellipse cx="557" cy="421" rx="103" ry="15" fill="#070D12" opacity=".48"/>
+      <ellipse cx="557" cy="389" rx="117" ry="64" fill="url(#rhead-v102)" opacity=".78"/>
+      <rect x="504" y="338" width="105" height="62" rx="20" fill="#162532"/>
+      <path d="M526 345 533 311c4-14 17-22 27-22s24 8 28 22l7 34Z" fill="#263C4D"/>
+      <path d="M535 341 541 315h37l7 25Z" fill="#0A1721"/>
+      <path d="M509 356h94" stroke="#2D4658" stroke-width="2" opacity=".75"/>
+      <rect x="510" y="366" width="27" height="14" rx="6" fill="#FBE6BC"/>
+      <rect x="575" y="366" width="27" height="14" rx="6" fill="#FBE6BC"/>
+      <circle cx="524" cy="373" r="33" fill="url(#rhead-v102)" opacity=".8"/>
+      <circle cx="589" cy="373" r="33" fill="url(#rhead-v102)" opacity=".8"/>
+      <rect x="539" y="392" width="34" height="7" rx="2" fill="#8298A6" opacity=".48"/>
+      <path d="M520 400v9M594 400v9" stroke="#0B141B" stroke-width="8" stroke-linecap="round"/>
+      <path d="M517 417h27M570 418h31" stroke="#FFDDA7" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+    </g>
+    <rect width="800" height="450" fill="url(#rsky-v102)" opacity=".12" style="mix-blend-mode:soft-light"/>
+    <g fill="none" stroke="#D7E5F1" stroke-width="1.1" stroke-linecap="round">
+      <path d="M-20 0l-5.4 16" opacity="0.07"/><path d="M63 57l-7.1 21" opacity="0.095"/><path d="M146 114l-8.8 26" opacity="0.12000000000000001"/><path d="M229 171l-10.5 31" opacity="0.14500000000000002"/><path d="M312 228l-12.2 36" opacity="0.07"/><path d="M395 285l-5.4 16" opacity="0.095"/><path d="M478 342l-7.1 21" opacity="0.12000000000000001"/><path d="M561 399l-8.8 26" opacity="0.14500000000000002"/><path d="M644 16l-10.5 31" opacity="0.07"/><path d="M727 73l-12.2 36" opacity="0.095"/><path d="M810 130l-5.4 16" opacity="0.12000000000000001"/><path d="M53 187l-7.1 21" opacity="0.14500000000000002"/><path d="M136 244l-8.8 26" opacity="0.07"/><path d="M219 301l-10.5 31" opacity="0.095"/><path d="M302 358l-12.2 36" opacity="0.12000000000000001"/><path d="M385 415l-5.4 16" opacity="0.14500000000000002"/><path d="M468 32l-7.1 21" opacity="0.07"/><path d="M551 89l-8.8 26" opacity="0.095"/><path d="M634 146l-10.5 31" opacity="0.12000000000000001"/><path d="M717 203l-12.2 36" opacity="0.14500000000000002"/><path d="M800 260l-5.4 16" opacity="0.07"/><path d="M43 317l-7.1 21" opacity="0.095"/><path d="M126 374l-8.8 26" opacity="0.12000000000000001"/><path d="M209 431l-10.5 31" opacity="0.14500000000000002"/><path d="M292 48l-12.2 36" opacity="0.07"/><path d="M375 105l-5.4 16" opacity="0.095"/><path d="M458 162l-7.1 21" opacity="0.12000000000000001"/><path d="M541 219l-8.8 26" opacity="0.14500000000000002"/><path d="M624 276l-10.5 31" opacity="0.07"/><path d="M707 333l-12.2 36" opacity="0.095"/><path d="M790 390l-5.4 16" opacity="0.12000000000000001"/><path d="M33 7l-7.1 21" opacity="0.14500000000000002"/><path d="M116 64l-8.8 26" opacity="0.07"/><path d="M199 121l-10.5 31" opacity="0.095"/>
+    </g>
+  </svg></div>
+    <div class="video-tint"></div>
+    <div class="tile-offline">
+        <div class="tile-offline-inner">
+          <span class="tile-offline-icon"><svg class="icon " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h5.5a2 2 0 0 1 2 2v3.6M15.5 14v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 1.3-1.9M21 7.1v9.8l-5.5-3.1"/><path d="M3 3l18 18"/></svg></span>
+          <span class="tile-offline-title">通道离线</span>
+          <span class="tile-offline-note">未能获取 CH03 的视频流</span>
+          <span class="retry"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.6 16.8 4 12a8 8 0 0 1 13.8-5L20 9.2"/><path d="M4 17v-5h5"/><path d="M19.4 7.2 20 12a8 8 0 0 1-13.8 5L4 14.8"/></svg>重试</span>
+        </div>
+      </div>
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH03</span><span>后视</span>
+      </span>
+      
+    </div>
+    
+  </div>
+            
+  <div class="video-tile">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ssky-v103" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3F3D50"/>
+        <stop offset=".44" stop-color="#8C625B"/>
+        <stop offset=".76" stop-color="#D89461"/>
+        <stop offset="1" stop-color="#F2C58B"/>
+      </linearGradient>
+      <linearGradient id="sroad-v103" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#594A40"/>
+        <stop offset=".28" stop-color="#3B3633"/>
+        <stop offset="1" stop-color="#181D20"/>
+      </linearGradient>
+      <radialGradient id="ssun-v103" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFF1BF" stop-opacity=".9"/>
+        <stop offset=".3" stop-color="#FFD18B" stop-opacity=".36"/>
+        <stop offset="1" stop-color="#FFC278" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="sflutter-v103" x="-30%" y="-20%" width="160%" height="140%">
+        <feGaussianBlur stdDeviation="9 2.3"/>
+      </filter>
+    </defs>
+    <rect width="800" height="450" fill="#6D5349"/>
+    <rect width="800" height="280" fill="url(#ssky-v103)"/>
+    <circle cx="596" cy="196" r="155" fill="url(#ssun-v103)"/>
+    <circle cx="596" cy="196" r="45" fill="#FFE5B2" opacity=".45"/>
+    <g filter="url(#sflutter-v103)" opacity=".7">
+      <path d="M761 278 785 144 800 155 800 282Z" fill="#2A2B31"/>
+      <path d="M660 280 681 170 700 176 691 281Z" fill="#333038"/>
+      <path d="M86 281 107 156 128 163 111 283Z" fill="#2D2B31"/>
+      <path d="M-20 280 9 148 38 152 16 282Z" fill="#292A30"/>
+      <path d="M342 274 353 200 365 202 358 277Z" fill="#463F40" opacity=".65"/>
+    </g>
+    <g fill="#4A3C3C" opacity=".8">
+      <path d="M0 247c59-39 116-40 173-11 46-37 109-32 157 3 58-39 113-35 162 2 70-49 156-45 224 6l25 29H0Z"/>
+    </g>
+    <g filter="url(#sflutter-v103)" fill="#343036" opacity=".82">
+      <path d="M0 283 31 181 52 171 68 189 84 160 106 181 129 143 152 177 172 158 195 188 215 170 244 194 265 168 287 192 310 173 334 203 362 180 386 207 410 175 433 198 454 168 480 192 501 159 526 190 548 171 573 200 598 177 625 203 652 186 679 209 706 188 738 211 767 195 800 221V284Z"/>
+    </g>
+    <g opacity=".42" fill="#FFE1AD">
+      <polygon points="48,283 71,186 87,195 68,283"/>
+      <polygon points="212,281 229,188 242,191 228,282"/>
+      <polygon points="558,284 577,181 588,184 573,284"/>
+      <polygon points="720,286 731,193 745,199 739,286"/>
+    </g>
+    <rect y="258" width="800" height="192" fill="url(#sroad-v103)"/>
+    <path d="M0 292c167-10 290 7 428 1 155-7 257-14 372-3" fill="none" stroke="#B8B5AC" stroke-width="4" stroke-dasharray="88 34 40 32" opacity=".47"/>
+    <g filter="url(#sflutter-v103)">
+      <path d="M0 300C196 287 573 307 800 291" fill="none" stroke="#C6B6A0" stroke-width="9" opacity=".7"/>
+      <path d="M0 330C209 316 569 338 800 320" fill="none" stroke="#A6998B" stroke-width="6" opacity=".6"/>
+    </g>
+    <g fill="#8D847C" opacity=".7">
+      <rect x="18" y="292" width="12" height="91" rx="3" transform="skewX(-8)"/>
+      <rect x="138" y="291" width="6" height="72" rx="2" transform="skewX(-8)"/>
+      <rect x="470" y="294" width="7" height="73" rx="2" transform="skewX(-8)"/>
+      <rect x="717" y="295" width="13" height="94" rx="3" transform="skewX(-8)"/>
+    </g>
+    <g opacity=".37" fill="#FFE2AD">
+      <ellipse cx="596" cy="308" rx="122" ry="10"/>
+      <ellipse cx="596" cy="337" rx="145" ry="8"/>
+      <ellipse cx="596" cy="373" rx="168" ry="11"/>
+    </g>
+    <g opacity=".4" fill="#161C20">
+      <path d="M0 450V397c127-20 248-13 360 0 124 14 287 1 440-15v68Z"/>
+    </g>
+    <rect width="800" height="450" fill="#F2B36D" opacity=".06"/>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH04</span><span>右侧</span>
+      </span>
+      <span class="tile-quality">1080P</span>
+    </div>
+    
+  </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+  <footer class="statusbar">
+    <div class="status-left"><span class="status-item"><span class="dot success"></span>就绪 · 正在预览 3 路</span><span class="status-sep"></span><span class="status-item">1 路通道离线</span><span class="status-sep"></span><span class="status-item">抓拍保存至 snapshots/</span></div>
+    <div class="status-right"><span class="status-item">延迟 38 ms</span><span class="status-sep"></span><span class="status-item">FFmpeg 已就绪</span><span class="status-sep"></span><span class="status-item"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5 6.1v5.1c0 4.1 2.7 7.6 7 9.6 4.3-2 7-5.5 7-9.6V6.1z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.2"/></svg>管理员模式</span></div>
+  </footer>
+  </div>
+  
+  <div class="screen" data-view="query">
+    
+  <header class="appbar">
+    <div class="brand">
+      <div class="brand-mark"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7db5ff"/><stop offset="0.52" stop-color="#4d8cf2"/><stop offset="1" stop-color="#2f63c8"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#brand-bg)"/><rect x="6.8" y="6.8" width="7.2" height="7.2" rx="1.6" fill="#ffffff" fill-opacity=".96"/><rect x="16.2" y="6.8" width="9" height="7.2" rx="1.6" fill="#ffffff" fill-opacity=".34"/><rect x="6.8" y="16.2" width="7.2" height="9" rx="1.6" fill="#ffffff" fill-opacity=".34"/><path d="M17.7 16.2 25 20.6l-7.3 4.6z" fill="#ffffff" fill-opacity=".96"/><circle cx="20.7" cy="10.4" r="1.25" fill="#ffffff" fill-opacity=".92"/></svg></div>
+      <div class="brand-copy">
+        <div class="brand-title">DvrMangerTool</div>
+        <div class="brand-sub">车载 DVR 工作台</div>
+      </div>
+    </div>
+    <nav class="primary-nav" aria-label="一级工作区">
+      <div class="nav-item"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg><span>实时预览</span></div><div class="nav-item active"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.1"/><path d="M3.5 3.5v4.6h4.6"/><path d="M10.2 8.7l5.4 3.3-5.4 3.3z" fill="currentColor" stroke="none"/></svg><span>在线回放</span></div><div class="nav-item"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 13.2h18"/><path d="M6.8 16.5h3.2"/><circle cx="16.2" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg><span>本地回放</span></div>
+    </nav>
+    <div class="appbar-right">
+      <span class="appbar-chip"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg><span>2 台设备在线</span></span>
+      <span class="appbar-chip"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2"/><path d="m7.5 10.6 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg><span>导出任务</span><span class="badge">1</span></span>
+      <span class="appbar-chip"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5 6.1v5.1c0 4.1 2.7 7.6 7 9.6 4.3-2 7-5.5 7-9.6V6.1z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.2"/></svg><span>管理员</span></span>
+    </div>
+  </header>
+    <main class="workspace-page">
+      <div class="workspace-bar">
+        <div class="workspace-heading">
+          <h1>选择录像</h1><span class="slash">/</span><span class="crumb">在线回放</span>
+        </div>
+        <div class="flow-steps">
+        <span class="flow-step active"><span class="num">1</span><span>选择录像</span></span><span class="flow-line"></span>
+        <span class="flow-step "><span class="num">2</span><span>播放定位</span></span><span class="flow-line"></span>
+        <span class="flow-step "><span class="num">3</span><span>导出任务</span></span></div>
+      </div>
+      <div class="query-page">
+        <aside class="filter-panel">
+          <div class="filter-head">
+            <h2>查询条件</h2>
+            <span class="text-btn">重置</span>
+          </div>
+          <div class="filter-block">
+            <span class="form-label">设备</span>
+            <div class="device-picker">
+              <span class="picker-icon"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8 20h8M12 16.5V20"/><circle cx="7" cy="9" r="1" fill="currentColor" stroke="none"/><path d="M11.2 9.2h5.3M7 12.3h9.5"/></svg></span>
+              <div class="picker-copy">
+                <div class="picker-name">苏A·8K327 车载终端</div>
+                <div class="picker-meta">192.168.1.108 · 4 通道 · 在线</div>
+              </div>
+              <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg>
+            </div>
+          </div>
+          <div class="filter-block">
+            <div class="date-grid">
+              <div>
+                <span class="form-label">开始时间</span>
+                <div class="date-field">
+                  <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.2" width="17" height="15" rx="2.2"/><path d="M7.5 3v4.4M16.5 3v4.4M3.5 9.8h17"/></svg>
+                  <div class="date-copy">
+                    <span class="date-value">2026-12-29</span>
+                    <span class="date-time">00:00:00</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span class="form-label">结束时间</span>
+                <div class="date-field">
+                  <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.2" width="17" height="15" rx="2.2"/><path d="M7.5 3v4.4M16.5 3v4.4M3.5 9.8h17"/></svg>
+                  <div class="date-copy">
+                    <span class="date-value">2026-12-29</span>
+                    <span class="date-time">23:59:59</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="quick-chips">
+              <span class="chip active">今天</span>
+              <span class="chip">近 3 天</span>
+              <span class="chip">近 7 天</span>
+              <span class="chip">本月</span>
+            </div>
+          </div>
+          <div class="calendar">
+            <div class="cal-head">
+              <div class="cal-title">2026 年 12 月<span>DEC</span></div>
+              <div class="cal-nav">
+                <span class="icon-btn sm"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6 -6 6 6 6"/></svg></span>
+                <span class="icon-btn sm"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span>
+              </div>
+            </div>
+            <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div class="cal-grid"><span class="cal-day muted">30</span><span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day weekend">5</span><span class="cal-day weekend">6</span><span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day weekend">12</span><span class="cal-day weekend">13</span><span class="cal-day">14</span><span class="cal-day has-rec">15</span><span class="cal-day has-rec">16</span><span class="cal-day">17</span><span class="cal-day has-rec">18</span><span class="cal-day weekend">19</span><span class="cal-day weekend">20</span><span class="cal-day has-rec">21</span><span class="cal-day has-rec">22</span><span class="cal-day">23</span><span class="cal-day has-rec">24</span><span class="cal-day">25</span><span class="cal-day weekend has-rec">26</span><span class="cal-day weekend has-rec">27</span><span class="cal-day has-rec">28</span><span class="cal-day has-rec selected today">29</span><span class="cal-day has-rec">30</span><span class="cal-day">31</span><span class="cal-day muted">1</span><span class="cal-day muted weekend">2</span><span class="cal-day muted weekend">3</span></div>
+          </div>
+          <div class="date-grid" style="margin-top: 13px">
+            <div>
+              <span class="form-label">通道</span>
+              <span class="select" style="display: flex; width: 100%">全部通道 <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+            </div>
+            <div>
+              <span class="form-label">录像类型</span>
+              <span class="select" style="display: flex; width: 100%">全部类型 <svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+            </div>
+          </div>
+          <div class="availability">
+            <div class="avail-head">
+              <span>有录像的日期</span>
+              <span class="avail-count">11 天</span>
+            </div>
+            <div class="avail-dates">
+              <span class="avail-date">12/15</span><span class="avail-date">12/16</span><span class="avail-date">12/18</span><span class="avail-date">12/21</span><span class="avail-date">12/22</span><span class="avail-date">12/24</span><span class="avail-date">12/26</span><span class="avail-date">12/27</span><span class="avail-date">12/28</span><span class="avail-date active">12/29</span><span class="avail-date">12/30</span>
+            </div>
+            <div class="avail-note">
+              <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.3"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg>
+              <span>先查有录像的日期，再点选日期读取当天片段。</span>
+            </div>
+          </div>
+          <div class="filter-foot">
+            <button class="btn btn-primary btn-lg" type="button"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.5 4.5"/></svg>查询录像</button>
+          </div>
+        </aside>
+        <section class="results-panel">
+          <div class="results-head">
+            <div class="results-title">
+              <h2>录像片段</h2>
+              <span class="results-meta">2026-12-29 · 4 个通道 · 12 个片段</span>
+            </div>
+            <div class="results-tools">
+              <label class="search-field">
+                <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+                <input type="text" placeholder="搜索通道 / 报警类型" readonly>
+              </label>
+              <span class="icon-btn" style="width: 34px; height: 34px"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M16.5 7H20M4 17h2.5M11 17h9"/><circle cx="14.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/></svg></span>
+            </div>
+          </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="results-table">
+                <colgroup>
+                  <col style="width: 5.2%" />
+                  <col style="width: 15%" />
+                  <col style="width: 13%" />
+                  <col style="width: 13%" />
+                  <col style="width: 10%" />
+                  <col style="width: 16.5%" />
+                  <col style="width: 13%" />
+                  <col style="width: 14.3%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th class="check-cell"><span class="checkbox partial"><svg class="icon " width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span></th>
+                    <th>通道</th>
+                    <th>开始时间</th>
+                    <th>结束时间</th>
+                    <th>时长</th>
+                    <th>类型 / 报警</th>
+                    <th>状态</th>
+                    <th>大小</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+        <tr class="selected">
+          <td class="check-cell"><span class="checkbox checked"><svg class="icon " width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.4 4.4 4.4L19.2 6.9"/></svg></span></td>
+          <td><div class="channel-cell ch1"><span class="channel-mark"></span><b>CH01</b><span>前视</span></div></td>
+          <td class="time-cell">14:02:00</td>
+          <td class="time-cell">14:12:00</td>
+          <td class="duration-cell">10:00</td>
+          <td><span class="pill danger"><span class="dot danger"></span>碰撞报警</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">286.4 MB</td>
+        </tr>
+        <tr class="selected">
+          <td class="check-cell"><span class="checkbox checked"><svg class="icon " width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.4 4.4 4.4L19.2 6.9"/></svg></span></td>
+          <td><div class="channel-cell ch2"><span class="channel-mark"></span><b>CH02</b><span>驾驶室</span></div></td>
+          <td class="time-cell">14:02:00</td>
+          <td class="time-cell">14:12:00</td>
+          <td class="duration-cell">10:00</td>
+          <td><span class="pill warning"><span class="dot warning"></span>急刹报警</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">251.8 MB</td>
+        </tr>
+        <tr class="selected">
+          <td class="check-cell"><span class="checkbox checked"><svg class="icon " width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.4 4.4 4.4L19.2 6.9"/></svg></span></td>
+          <td><div class="channel-cell ch3"><span class="channel-mark"></span><b>CH03</b><span>后视</span></div></td>
+          <td class="time-cell">14:02:00</td>
+          <td class="time-cell">14:12:00</td>
+          <td class="duration-cell">10:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">243.1 MB</td>
+        </tr>
+        <tr class="selected">
+          <td class="check-cell"><span class="checkbox checked"><svg class="icon " width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.4 4.4 4.4L19.2 6.9"/></svg></span></td>
+          <td><div class="channel-cell ch4"><span class="channel-mark"></span><b>CH04</b><span>右侧</span></div></td>
+          <td class="time-cell">14:02:00</td>
+          <td class="time-cell">14:12:00</td>
+          <td class="duration-cell">10:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">267.9 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch1"><span class="channel-mark"></span><b>CH01</b><span>前视</span></div></td>
+          <td class="time-cell">14:12:00</td>
+          <td class="time-cell">14:24:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">342.6 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch2"><span class="channel-mark"></span><b>CH02</b><span>驾驶室</span></div></td>
+          <td class="time-cell">14:12:00</td>
+          <td class="time-cell">14:24:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">318.2 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch3"><span class="channel-mark"></span><b>CH03</b><span>后视</span></div></td>
+          <td class="time-cell">14:12:00</td>
+          <td class="time-cell">14:24:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill warning"><span class="dot warning"></span>超速报警</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">329.5 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch4"><span class="channel-mark"></span><b>CH04</b><span>右侧</span></div></td>
+          <td class="time-cell">14:12:00</td>
+          <td class="time-cell">14:24:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">351.0 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch1"><span class="channel-mark"></span><b>CH01</b><span>前视</span></div></td>
+          <td class="time-cell">14:24:00</td>
+          <td class="time-cell">14:36:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">298.3 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch2"><span class="channel-mark"></span><b>CH02</b><span>驾驶室</span></div></td>
+          <td class="time-cell">14:24:00</td>
+          <td class="time-cell">14:36:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">276.9 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch3"><span class="channel-mark"></span><b>CH03</b><span>后视</span></div></td>
+          <td class="time-cell">14:24:00</td>
+          <td class="time-cell">14:36:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">手动录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">304.8 MB</td>
+        </tr>
+        <tr class="">
+          <td class="check-cell"><span class="checkbox"></span></td>
+          <td><div class="channel-cell ch4"><span class="channel-mark"></span><b>CH04</b><span>右侧</span></div></td>
+          <td class="time-cell">14:24:00</td>
+          <td class="time-cell">14:36:00</td>
+          <td class="duration-cell">12:00</td>
+          <td><span class="pill neutral">普通录像</span></td>
+          <td><span class="state-cell"><span class="dot success"></span>可回放</span></td>
+          <td class="size-cell">281.5 MB</td>
+        </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="selection-bar">
+              <div class="selection-info">
+                <span class="check-circle"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.4 4.4 4.4L19.2 6.9"/></svg></span>
+                <span>已选 <strong>4</strong> 段录像</span>
+                <span class="selection-divider"></span>
+                <span>同时段 <strong>14:02 – 14:12</strong></span>
+                <span class="selection-divider"></span>
+                <span>预计 1.0 GB</span>
+              </div>
+              <div class="selection-actions">
+                <button class="btn btn-secondary" type="button"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2"/><path d="m7.5 10.6 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg>导出所选</button>
+                <button class="btn btn-primary" type="button"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.3v13.4L19 12z" fill="currentColor" stroke="none"/></svg>开始回放</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    
+  <footer class="statusbar">
+    <div class="status-left"><span class="status-item"><span class="dot success"></span>查询完成 · 已找到 12 个录像片段</span><span class="status-sep"></span><span class="status-item">数据来自 192.168.1.108</span></div>
+    <div class="status-right"><span class="status-item">设备在线 2 台</span><span class="status-sep"></span><span class="status-item">FFmpeg 已就绪</span><span class="status-sep"></span><span class="status-item"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5 6.1v5.1c0 4.1 2.7 7.6 7 9.6 4.3-2 7-5.5 7-9.6V6.1z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.2"/></svg>管理员模式</span></div>
+  </footer>
+  </div>
+  
+  <div class="screen" data-view="player">
+    
+  <header class="appbar">
+    <div class="brand">
+      <div class="brand-mark"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7db5ff"/><stop offset="0.52" stop-color="#4d8cf2"/><stop offset="1" stop-color="#2f63c8"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#brand-bg)"/><rect x="6.8" y="6.8" width="7.2" height="7.2" rx="1.6" fill="#ffffff" fill-opacity=".96"/><rect x="16.2" y="6.8" width="9" height="7.2" rx="1.6" fill="#ffffff" fill-opacity=".34"/><rect x="6.8" y="16.2" width="7.2" height="9" rx="1.6" fill="#ffffff" fill-opacity=".34"/><path d="M17.7 16.2 25 20.6l-7.3 4.6z" fill="#ffffff" fill-opacity=".96"/><circle cx="20.7" cy="10.4" r="1.25" fill="#ffffff" fill-opacity=".92"/></svg></div>
+      <div class="brand-copy">
+        <div class="brand-title">DvrMangerTool</div>
+        <div class="brand-sub">车载 DVR 工作台</div>
+      </div>
+    </div>
+    <nav class="primary-nav" aria-label="一级工作区">
+      <div class="nav-item"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg><span>实时预览</span></div><div class="nav-item active"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.1"/><path d="M3.5 3.5v4.6h4.6"/><path d="M10.2 8.7l5.4 3.3-5.4 3.3z" fill="currentColor" stroke="none"/></svg><span>在线回放</span></div><div class="nav-item"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 13.2h18"/><path d="M6.8 16.5h3.2"/><circle cx="16.2" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg><span>本地回放</span></div>
+    </nav>
+    <div class="appbar-right">
+      <span class="appbar-chip"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg><span>2 台设备在线</span></span>
+      <span class="appbar-chip"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2"/><path d="m7.5 10.6 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg><span>导出任务</span><span class="badge">1</span></span>
+      <span class="appbar-chip"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5 6.1v5.1c0 4.1 2.7 7.6 7 9.6 4.3-2 7-5.5 7-9.6V6.1z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.2"/></svg><span>管理员</span></span>
+    </div>
+  </header>
+    <main class="workspace-page">
+      <div class="workspace-bar">
+        <button class="btn btn-ghost btn-sm" type="button" style="margin-left: -8px"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12h-15"/><path d="m10 6.5-5.5 5.5 5.5 5.5"/></svg>返回查询</button>
+        <div class="workspace-heading" style="min-width: 168px">
+          <h1>播放与定位</h1><span class="slash">/</span><span class="crumb">在线回放</span>
+        </div>
+        <div class="flow-steps">
+        <span class="flow-step done"><span class="num"><svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.4 4.4 4.4L19.2 6.9"/></svg></span><span>选择录像</span></span><span class="flow-line"></span>
+        <span class="flow-step active"><span class="num">2</span><span>播放定位</span></span><span class="flow-line"></span>
+        <span class="flow-step "><span class="num">3</span><span>导出任务</span></span></div>
+        <div class="workspace-actions">
+          <span class="appbar-chip"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.6l3.4 2"/></svg><span>第 2 / 3 组</span></span>
+          <button class="btn btn-soft btn-sm" type="button"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2"/><path d="m7.5 10.6 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg>导出本时段</button>
+        </div>
+      </div>
+      <div class="player-layout">
+        <section class="stage-shell">
+          <div class="player-grid">
+            
+  <div class="video-tile selected show-controls">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky-v105" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2D435B"/>
+        <stop offset=".48" stop-color="#73899B"/>
+        <stop offset=".82" stop-color="#BFC4BE"/>
+        <stop offset="1" stop-color="#E2D7BF"/>
+      </linearGradient>
+      <linearGradient id="road-v105" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#404A50"/>
+        <stop offset=".4" stop-color="#343E45"/>
+        <stop offset="1" stop-color="#1E252B"/>
+      </linearGradient>
+      <linearGradient id="haze-v105" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#D7D2C2" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#D7D2C2" stop-opacity=".47"/>
+        <stop offset="1" stop-color="#C5C9C8" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="glow-v105" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FBE5B8" stop-opacity=".62"/>
+        <stop offset=".42" stop-color="#F6D9A3" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#F6D9A3" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="450" fill="#50616D"/>
+    <rect width="800" height="246" fill="url(#sky-v105)"/>
+    <circle cx="590" cy="124" r="124" fill="url(#glow-v105)"/>
+    <g fill="#4C5E6B" opacity=".78">
+      <path d="M0 204 66 179 116 185 174 158 225 170 284 148 338 181 394 172 452 192 521 168 585 182 650 164 710 188 761 180 800 191V232H0Z"/>
+    </g>
+    <g fill="#3D4D59" opacity=".9">
+      <path d="M0 230V195l22-15 18 7 9 13 18-8 18 12 21-4 14 16 47-2v28H0Z"/>
+      <path d="M657 233v-16l14-13 17 8 12-11 16 11 20-4 14 12 27-7 23 13v26H657Z"/>
+      <rect x="202" y="196" width="25" height="47" rx="2"/>
+      <rect x="562" y="202" width="34" height="36" rx="2"/>
+      <rect x="700" y="190" width="20" height="52" rx="2"/>
+    </g>
+    <g fill="#3C4A52" opacity=".72">
+      <path d="M0 242c38-28 58-16 67-9 18-24 35-30 54-6 17-22 34-24 44 0 14-22 30-24 39 3 22-25 36-19 46 5v35H0Z"/>
+      <path d="M800 239c-32-25-51-15-61-4-16-25-34-24-49-2-18-22-34-16-43 5-14-18-28-19-38 1-11-12-23-11-28 4v29h219Z"/>
+    </g>
+    <rect x="0" y="226" width="800" height="30" fill="url(#haze-v105)"/>
+    <rect y="238" width="800" height="212" fill="#4D5758"/>
+    <path d="M0 450V311L223 255 275 238H525l52 17 223 56v139Z" fill="#51615F" opacity=".8"/>
+    <path d="M0 450 275 238H525L800 450Z" fill="url(#road-v105)"/>
+    <path d="M0 450 275 238" stroke="#242D33" stroke-width="5" opacity=".8"/>
+    <path d="M800 450 525 238" stroke="#242D33" stroke-width="5" opacity=".8"/>
+    <polygon points="280.65,238 281.85,238 22,450 18,450" fill="#D5DDDE" fill-opacity=".8"/>
+    <polygon points="518.15,238 519.35,238 782,450 778,450" fill="#D5DDDE" fill-opacity=".8"/>
+    <polygon points="353.77421383647794,246 355.974213836478,246 352.9650943396227,254 349.86509433962266,254" fill="#CFD8D9"/><polygon points="345.67358490566033,263 349.3735849056604,263 344.75251572327045,276 339.0525157232704,276" fill="#CFD8D9"/><polygon points="332.51666666666665,291 338.3166666666666,291 329.87169811320746,314 321.0716981132075,314" fill="#CFD8D9"/><polygon points="312.8562893081761,333 321.65628930817604,333 308.5226415094339,368 295.72264150943397,368" fill="#CFD8D9"/><polygon points="283.18333333333334,397 295.9833333333333,397 276.7314465408804,448 258.33144654088045,448" fill="#CFD8D9"/>
+    <polygon points="444.02578616352196,246 446.225786163522,246 450.1349056603774,254 447.0349056603774,254" fill="#CFD8D9"/><polygon points="450.62641509433956,263 454.3264150943396,263 460.9474842767296,276 455.24748427672955,276" fill="#CFD8D9"/><polygon points="461.68333333333334,291 467.4833333333333,291 478.9283018867924,314 470.1283018867924,314" fill="#CFD8D9"/><polygon points="478.3437106918239,333 487.14371069182386,333 504.2773584905659,368 491.47735849056596,368" fill="#CFD8D9"/><polygon points="504.01666666666665,397 516.8166666666666,397 541.6685534591195,448 523.2685534591194,448" fill="#CFD8D9"/>
+    <g opacity=".46" fill="#DCE4E4">
+      <polygon points="266,450 273,450 272,410 267,410"/>
+      <polygon points="527,450 534,450 529,396 524,398"/>
+      <polygon points="341,286 344,286 343,272 341,273"/>
+      <polygon points="456,286 459,286 457,272 455,273"/>
+    </g>
+    <!-- Overhead sign gantry -->
+    <g opacity=".92">
+      <rect x="251" y="148" width="5" height="88" rx="1.5" fill="#27333C"/>
+      <rect x="544" y="148" width="5" height="88" rx="1.5" fill="#27333C"/>
+      <rect x="243" y="139" width="314" height="6" rx="2" fill="#2D3A43"/>
+      <rect x="316" y="111" width="168" height="58" rx="4" fill="#1F5048" stroke="#D6E1D7" stroke-opacity=".58" stroke-width="1.5"/>
+      <rect x="327" y="124" width="42" height="24" rx="2" fill="#E7EFE8" fill-opacity=".9"/>
+      <text x="348" y="141" text-anchor="middle" font-size="13" font-weight="700" font-family="Segoe UI, Arial, sans-serif" fill="#24574F">G42</text>
+      <text x="384" y="135" font-size="11" font-weight="600" font-family="Microsoft YaHei UI, sans-serif" fill="#F3F8F3">南京   12 km</text>
+      <text x="384" y="152" font-size="10" font-family="Microsoft YaHei UI, sans-serif" fill="#D4E6DB" fill-opacity=".86">无锡   48 km</text>
+      <path d="M454 148h18M462 142l6 6-6 6" stroke="#EAF3EA" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Cars ahead -->
+    <g opacity=".7">
+      <ellipse cx="318" cy="275" rx="17" ry="3" fill="#11181D"/>
+      <rect x="303" y="260" width="30" height="15" rx="5" fill="#25343E"/>
+      <path d="M308 261 311 253h15l4 8Z" fill="#314653"/>
+      <rect x="305" y="267" width="5" height="3" rx="1" fill="#B95550"/>
+      <rect x="326" y="267" width="5" height="3" rx="1" fill="#B95550"/>
+    </g>
+    <g>
+      <ellipse cx="549" cy="335" rx="55" ry="7" fill="#10171C" opacity=".6"/>
+      <rect x="503" y="292" width="94" height="40" rx="14" fill="#1B2731"/>
+      <path d="M516 295 525 277c2-5 8-7 13-7h27c6 0 11 2 14 7l10 18Z" fill="#2A3C49"/>
+      <path d="M526 292 533 281h35l8 11Z" fill="#6E8796" fill-opacity=".78"/>
+      <path d="M504 302h92" stroke="#3E525F" stroke-width="2" opacity=".72"/>
+      <rect x="508" y="307" width="21" height="9" rx="4" fill="#F16C68"/>
+      <rect x="571" y="307" width="21" height="9" rx="4" fill="#F16C68"/>
+      <circle cx="518" cy="311" r="12" fill="#F16C68" opacity=".16"/>
+      <circle cx="582" cy="311" r="12" fill="#F16C68" opacity=".16"/>
+      <rect x="536" y="321" width="28" height="5" rx="2" fill="#A9B5BA" opacity=".55"/>
+      <path d="M518 329v6" stroke="#0D1317" stroke-width="5" stroke-linecap="round"/>
+      <path d="M582 329v6" stroke="#0D1317" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- Roadside delineators -->
+    <g fill="#B9BFBB" opacity=".6">
+      <rect x="219" y="291" width="4" height="24" rx="1"/>
+      <rect x="171" y="309" width="6" height="34" rx="1.5"/>
+      <rect x="105" y="340" width="8" height="46" rx="2"/>
+      <rect x="579" y="291" width="4" height="24" rx="1"/>
+      <rect x="626" y="309" width="6" height="34" rx="1.5"/>
+      <rect x="692" y="340" width="8" height="46" rx="2"/>
+    </g>
+    <rect x="0" y="375" width="800" height="75" fill="url(#haze-v105)" opacity=".16"/>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH01</span><span>前视</span>
+      </span>
+      <span class="tile-quality">1080P</span>
+    </div>
+    <div class="tile-controls">
+          <div class="tile-meta">
+            <b>CH01 前视</b><span class="meta-dot"></span>
+            <span class="mono">14:06:32</span><span class="meta-dot"></span>
+            <span>1080P · 25 fps</span>
+          </div>
+          <div class="tile-actions">
+            <button class="tile-action accent" type="button" aria-label="暂停"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.8" y="5.2" width="3.7" height="13.6" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5.2" width="3.7" height="13.6" rx="1" fill="currentColor" stroke="none"/></svg></button>
+            <button class="tile-action" type="button" aria-label="静音"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.4h3.7l4.5-3.8v12.8l-4.5-3.8H3.5z"/><path d="m15.6 9.3 5 5.4M20.6 9.3l-5 5.4"/></svg></button>
+            <button class="tile-action" type="button" aria-label="抓拍"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7.6h2.9l1.3-2h6.8l1.3 2h3.3A1.7 1.6 0 0 1 21.5 9v9.4a1.7 1.6 0 0 1-1.7 1.6H4.2a1.7 1.6 0 0 1-1.7-1.6V9.2a1.7 1.6 0 0 1 1.7-1.6Z"/><circle cx="12" cy="13.3" r="3.5"/></svg></button>
+            <button class="tile-action" type="button" aria-label="放大"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5H4A.5.5 0 0 0 3.5 4v4.5M15.5 3.5H20a.5.5 0 0 1 .5.5v4.5M20.5 15.5V20a.5.5 0 0 1-.5.5h-4.5M8.5 20.5H4a.5.5 0 0 1-.5-.5v-4.5"/></svg></button>
+          </div>
+        </div>
+  </div>
+            
+  <div class="video-tile">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="csky-v106" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4E6B84"/>
+        <stop offset=".55" stop-color="#A0B2BE"/>
+        <stop offset="1" stop-color="#E2D7BE"/>
+      </linearGradient>
+      <linearGradient id="cdash-v106" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#24323D"/>
+        <stop offset=".45" stop-color="#151F27"/>
+        <stop offset="1" stop-color="#0C1218"/>
+      </linearGradient>
+      <linearGradient id="cscreen-v106" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#183B4D"/>
+        <stop offset=".6" stop-color="#102735"/>
+        <stop offset="1" stop-color="#0A1821"/>
+      </linearGradient>
+      <radialGradient id="cglow-v106" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#8BD7FF" stop-opacity=".48"/>
+        <stop offset="1" stop-color="#8BD7FF" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="cclip-v106">
+        <path d="M106 40C196 25 604 25 694 40L678 242C588 259 212 259 122 242Z"/>
+      </clipPath>
+    </defs>
+    <rect width="800" height="450" fill="#111A21"/>
+    <g clip-path="url(#cclip-v106)">
+      <rect x="80" y="15" width="640" height="255" fill="url(#csky-v106)"/>
+      <circle cx="580" cy="126" r="68" fill="#FFF0C9" opacity=".21"/>
+      <path d="M70 222 162 196 245 207 325 182 399 199 478 185 568 203 657 184 740 207V265H70Z" fill="#6A7C86" opacity=".72"/>
+      <path d="M70 239 790 239V280H70Z" fill="#6F7B78"/>
+      <path d="m384 218 281 80H148L384 218Z" fill="#3C464D"/>
+      <path d="M388 218 358 297H384L388 218ZM388 218 428 297H404L388 218Z" fill="#E6E9E0" opacity=".65"/>
+      <path d="m324 254 118 0" stroke="#D9DEDA" stroke-width="2" opacity=".58"/>
+      <g opacity=".76">
+        <rect x="436" y="231" width="38" height="19" rx="6" fill="#283B48"/>
+        <path d="M442 232 447 224h16l5 8Z" fill="#344E5F"/>
+        <rect x="439" y="240" width="8" height="4" rx="2" fill="#E06C63"/>
+        <rect x="463" y="240" width="8" height="4" rx="2" fill="#E06C63"/>
+      </g>
+      <path d="M92 42C198 26 604 26 706 42" stroke="#9FB3C0" stroke-width="7" opacity=".2" fill="none"/>
+    </g>
+    <path d="M0 0h82l65 46 18 214 38 190H0Z" fill="#1A2630"/>
+    <path d="M800 0h-82l-65 46-18 214-38 190h203Z" fill="#1A2630"/>
+    <path d="M82 0h48l50 38 14 211-41 201H64l42-193-18-207Z" fill="#111A21"/>
+    <path d="M718 0h-48l-50 38-14 211 41 201h89l-42-193 18-207Z" fill="#111A21"/>
+    <path d="M104 41C198 26 602 26 696 41L680 243C592 260 208 260 120 243Z" fill="none" stroke="#344752" stroke-width="5"/>
+    <path d="M0 0h800v30c-172-12-268 14-400 8-135 7-253-19-400-7Z" fill="#0E161C"/>
+    <g>
+      <rect x="348" y="16" width="104" height="25" rx="9" fill="#0B1116" stroke="#2A3943" stroke-width="2"/>
+      <rect x="354" y="20" width="92" height="16" rx="6" fill="#526F81" opacity=".56"/>
+      <rect x="53" y="11" width="132" height="27" rx="12" fill="#1D2932"/>
+      <rect x="615" y="11" width="132" height="27" rx="12" fill="#1D2932"/>
+    </g>
+    <path d="M0 275C148 261 282 283 402 280 526 277 654 263 800 278V450H0Z" fill="url(#cdash-v106)"/>
+    <path d="M0 275C148 261 282 283 402 280 526 277 654 263 800 278" fill="none" stroke="#3C4C58" stroke-width="2.5" opacity=".65"/>
+    <path d="M48 275c137-10 232 5 341 4" fill="none" stroke="#536671" stroke-width="1.5" opacity=".35"/>
+    <ellipse cx="249" cy="298" rx="122" ry="38" fill="url(#cglow-v106)" opacity=".36"/>
+    <rect x="171" y="283" width="155" height="55" rx="18" fill="#081015" stroke="#263A47" stroke-width="2"/>
+    <path d="M201 316a45 45 0 0 1 44-35M265 315a26 26 0 0 0-20-26" stroke="#4BC2BE" stroke-width="4" fill="none" stroke-linecap="round" opacity=".66"/>
+    <path d="M284 324h25" stroke="#D8A367" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <g>
+      <circle cx="247" cy="373" r="111" fill="none" stroke="#2A3540" stroke-width="19"/>
+      <circle cx="247" cy="373" r="103" fill="none" stroke="#3C4853" stroke-width="2" opacity=".75"/>
+      <circle cx="247" cy="373" r="97" fill="none" stroke="#0D141A" stroke-width="6"/>
+      <path d="M168 416 217 379M326 416 277 379M247 361v-88" stroke="#27333D" stroke-width="19" stroke-linecap="round"/>
+      <path d="M180 411 221 380M314 411 273 380" stroke="#4B5964" stroke-width="2" opacity=".6"/>
+      <circle cx="247" cy="369" r="39" fill="#1A242D" stroke="#3A4853" stroke-width="3"/>
+      <circle cx="247" cy="369" r="20" fill="#10181F" stroke="#2D3A44" stroke-width="2"/>
+      <path d="m237 369 7-10 8 9-7 10Z" fill="#5B7383" opacity=".75"/>
+    </g>
+    <g>
+      <rect x="423" y="282" width="169" height="112" rx="18" fill="#071117" stroke="#263844" stroke-width="2.5"/>
+      <rect x="432" y="291" width="151" height="94" rx="11" fill="url(#cscreen-v106)"/>
+      <path d="M444 364c23-6 31-24 49-23 19 1 26-14 43-23 12-7 22-6 34-17" stroke="#67D5D0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M444 364c23-6 31-24 49-23 19 1 26-14 43-23 12-7 22-6 34-17" stroke="#C6FFF8" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".65"/>
+      <circle cx="444" cy="364" r="5" fill="#72E1AC"/>
+      <circle cx="570" cy="301" r="5" fill="#F58D8A"/>
+      <path d="M448 310h28M448 320h16" stroke="#B6DDE8" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+      <circle cx="548" cy="318" r="5" fill="#E9B266" opacity=".86"/>
+      <circle cx="539" cy="318" r="5" fill="#E9B266" opacity=".55"/>
+      <circle cx="530" cy="318" r="5" fill="#E9B266" opacity=".3"/>
+      <path d="M444 373h121" stroke="#7B9EAC" stroke-width="2" opacity=".23"/>
+    </g>
+    <g opacity=".8">
+      <rect x="428" y="407" width="157" height="17" rx="8" fill="#0B1319"/>
+      <circle cx="446" cy="415" r="2.2" fill="#E8A263" opacity=".8"/>
+      <circle cx="480" cy="415" r="2.2" fill="#6E8C9D"/>
+      <circle cx="510" cy="415" r="2.2" fill="#6E8C9D"/>
+      <circle cx="542" cy="415" r="2.2" fill="#6E8C9D"/>
+      <rect x="561" y="412" width="15" height="6" rx="3" fill="#506E80"/>
+    </g>
+    <path d="M0 408c117-13 179 6 280 3" stroke="#2F424E" stroke-width="2" fill="none" opacity=".5"/>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH02</span><span>驾驶室</span>
+      </span>
+      <span class="tile-quality">720P</span>
+    </div>
+    
+  </div>
+            
+  <div class="video-tile">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rsky-v107" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#17283C"/>
+        <stop offset=".45" stop-color="#41576E"/>
+        <stop offset=".78" stop-color="#8C8587"/>
+        <stop offset="1" stop-color="#C69172"/>
+      </linearGradient>
+      <linearGradient id="rwet-v107" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D454D"/>
+        <stop offset=".4" stop-color="#29333B"/>
+        <stop offset="1" stop-color="#111A21"/>
+      </linearGradient>
+      <radialGradient id="rhead-v107" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFF4D8" stop-opacity="1"/>
+        <stop offset=".18" stop-color="#FFE9BB" stop-opacity=".82"/>
+        <stop offset=".48" stop-color="#FFDDA2" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#FFDDA2" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rlamp-v107" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFDBA2" stop-opacity=".82"/>
+        <stop offset=".25" stop-color="#FFCF8D" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#FFCF8D" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="rhaze-v107" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B3A6B0" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#B3A6B0" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#C9A598" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="rblur-v107" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="11"/>
+      </filter>
+    </defs>
+    <rect width="800" height="450" fill="#202A34"/>
+    <rect width="800" height="268" fill="url(#rsky-v107)"/>
+    <circle cx="215" cy="234" r="94" fill="url(#rlamp-v107)"/>
+    <circle cx="215" cy="234" r="30" fill="#FFD79E" opacity=".38"/>
+    <g fill="#314252" opacity=".9">
+      <path d="M0 225V174l36 17 28-18 22 14 36-21 34 30 30-10 26 16 40-24 32 30v43H0Z"/>
+      <path d="M496 236v-32l23-23 26 11 27-26 28 15 39-22 32 28 28-13 37 19 24-11 40 20v41H496Z"/>
+    </g>
+    <g fill="#D5A377" opacity=".36">
+      <rect x="68" y="178" width="8" height="14" rx="1"/>
+      <rect x="98" y="170" width="8" height="20" rx="1"/>
+      <rect x="164" y="181" width="7" height="11" rx="1"/>
+      <rect x="578" y="186" width="8" height="12" rx="1"/>
+      <rect x="634" y="175" width="8" height="23" rx="1"/>
+      <rect x="716" y="180" width="7" height="14" rx="1"/>
+    </g>
+    <g fill="#25333E">
+      <path d="M0 263c31-27 58-32 82-9 17-37 47-40 62-6 28-35 54-32 70 8v20H0Z"/>
+      <path d="M800 262c-28-23-55-27-76-6-20-35-53-31-65-2-24-32-52-25-64 10v19h205Z"/>
+    </g>
+    <rect y="240" width="800" height="48" fill="url(#rhaze-v107)"/>
+    <rect y="262" width="800" height="188" fill="url(#rwet-v107)"/>
+    <path d="M0 450 328 262H472L800 450Z" fill="url(#rwet-v107)"/>
+    <path d="M0 450 328 262" stroke="#131B22" stroke-width="6" opacity=".8"/>
+    <path d="M800 450 472 262" stroke="#131B22" stroke-width="6" opacity=".8"/>
+    <g fill="#D6DEE2" opacity=".7">
+      <polygon points="0,450 8,450 338,262 331,262"/>
+      <polygon points="792,450 800,450 469,262 462,262"/>
+      <polygon points="384,450 391,450 398,262 392,262"/>
+      <polygon points="409,450 416,450 402,262 396,262"/>
+    </g>
+    <g fill="#D7DDE0" opacity=".65">
+      <polygon points="371,324 390,324 389,311 372,312"/>
+      <polygon points="359,371 397,371 395,353 362,354"/>
+      <polygon points="424,371 392,370 394,352 427,353"/>
+      <polygon points="342,445 424,445 413,407 359,408"/>
+    </g>
+    <g filter="url(#rblur-v107)" opacity=".42">
+      <path d="M78 267v166" stroke="#D8B690" stroke-width="12"/>
+      <path d="M706 266v166" stroke="#D8B690" stroke-width="10"/>
+      <path d="M537 352v90" stroke="#FFCF8D" stroke-width="9"/>
+      <path d="M570 355v84" stroke="#FFCF8D" stroke-width="8"/>
+    </g>
+    <!-- Street lamps -->
+    <g>
+      <path d="M79 266V84q0-9 9-9h25" fill="none" stroke="#1C2933" stroke-width="4" opacity=".85"/>
+      <circle cx="114" cy="76" r="31" fill="url(#rlamp-v107)"/>
+      <circle cx="114" cy="76" r="4" fill="#FFD699" opacity=".85"/>
+      <path d="M706 267V104q0-9-9-9h-20" fill="none" stroke="#1C2933" stroke-width="4" opacity=".85"/>
+      <circle cx="677" cy="96" r="28" fill="url(#rlamp-v107)"/>
+      <circle cx="677" cy="96" r="4" fill="#FFD699" opacity=".8"/>
+    </g>
+    <g>
+      <ellipse cx="557" cy="421" rx="103" ry="15" fill="#070D12" opacity=".48"/>
+      <ellipse cx="557" cy="389" rx="117" ry="64" fill="url(#rhead-v107)" opacity=".78"/>
+      <rect x="504" y="338" width="105" height="62" rx="20" fill="#162532"/>
+      <path d="M526 345 533 311c4-14 17-22 27-22s24 8 28 22l7 34Z" fill="#263C4D"/>
+      <path d="M535 341 541 315h37l7 25Z" fill="#0A1721"/>
+      <path d="M509 356h94" stroke="#2D4658" stroke-width="2" opacity=".75"/>
+      <rect x="510" y="366" width="27" height="14" rx="6" fill="#FBE6BC"/>
+      <rect x="575" y="366" width="27" height="14" rx="6" fill="#FBE6BC"/>
+      <circle cx="524" cy="373" r="33" fill="url(#rhead-v107)" opacity=".8"/>
+      <circle cx="589" cy="373" r="33" fill="url(#rhead-v107)" opacity=".8"/>
+      <rect x="539" y="392" width="34" height="7" rx="2" fill="#8298A6" opacity=".48"/>
+      <path d="M520 400v9M594 400v9" stroke="#0B141B" stroke-width="8" stroke-linecap="round"/>
+      <path d="M517 417h27M570 418h31" stroke="#FFDDA7" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+    </g>
+    <rect width="800" height="450" fill="url(#rsky-v107)" opacity=".12" style="mix-blend-mode:soft-light"/>
+    <g fill="none" stroke="#D7E5F1" stroke-width="1.1" stroke-linecap="round">
+      <path d="M-20 0l-5.4 16" opacity="0.07"/><path d="M63 57l-7.1 21" opacity="0.095"/><path d="M146 114l-8.8 26" opacity="0.12000000000000001"/><path d="M229 171l-10.5 31" opacity="0.14500000000000002"/><path d="M312 228l-12.2 36" opacity="0.07"/><path d="M395 285l-5.4 16" opacity="0.095"/><path d="M478 342l-7.1 21" opacity="0.12000000000000001"/><path d="M561 399l-8.8 26" opacity="0.14500000000000002"/><path d="M644 16l-10.5 31" opacity="0.07"/><path d="M727 73l-12.2 36" opacity="0.095"/><path d="M810 130l-5.4 16" opacity="0.12000000000000001"/><path d="M53 187l-7.1 21" opacity="0.14500000000000002"/><path d="M136 244l-8.8 26" opacity="0.07"/><path d="M219 301l-10.5 31" opacity="0.095"/><path d="M302 358l-12.2 36" opacity="0.12000000000000001"/><path d="M385 415l-5.4 16" opacity="0.14500000000000002"/><path d="M468 32l-7.1 21" opacity="0.07"/><path d="M551 89l-8.8 26" opacity="0.095"/><path d="M634 146l-10.5 31" opacity="0.12000000000000001"/><path d="M717 203l-12.2 36" opacity="0.14500000000000002"/><path d="M800 260l-5.4 16" opacity="0.07"/><path d="M43 317l-7.1 21" opacity="0.095"/><path d="M126 374l-8.8 26" opacity="0.12000000000000001"/><path d="M209 431l-10.5 31" opacity="0.14500000000000002"/><path d="M292 48l-12.2 36" opacity="0.07"/><path d="M375 105l-5.4 16" opacity="0.095"/><path d="M458 162l-7.1 21" opacity="0.12000000000000001"/><path d="M541 219l-8.8 26" opacity="0.14500000000000002"/><path d="M624 276l-10.5 31" opacity="0.07"/><path d="M707 333l-12.2 36" opacity="0.095"/><path d="M790 390l-5.4 16" opacity="0.12000000000000001"/><path d="M33 7l-7.1 21" opacity="0.14500000000000002"/><path d="M116 64l-8.8 26" opacity="0.07"/><path d="M199 121l-10.5 31" opacity="0.095"/>
+    </g>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH03</span><span>后视</span>
+      </span>
+      <span class="tile-quality">720P</span>
+    </div>
+    
+  </div>
+            
+  <div class="video-tile">
+    <div class="scene">
+  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ssky-v108" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3F3D50"/>
+        <stop offset=".44" stop-color="#8C625B"/>
+        <stop offset=".76" stop-color="#D89461"/>
+        <stop offset="1" stop-color="#F2C58B"/>
+      </linearGradient>
+      <linearGradient id="sroad-v108" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#594A40"/>
+        <stop offset=".28" stop-color="#3B3633"/>
+        <stop offset="1" stop-color="#181D20"/>
+      </linearGradient>
+      <radialGradient id="ssun-v108" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFF1BF" stop-opacity=".9"/>
+        <stop offset=".3" stop-color="#FFD18B" stop-opacity=".36"/>
+        <stop offset="1" stop-color="#FFC278" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="sflutter-v108" x="-30%" y="-20%" width="160%" height="140%">
+        <feGaussianBlur stdDeviation="9 2.3"/>
+      </filter>
+    </defs>
+    <rect width="800" height="450" fill="#6D5349"/>
+    <rect width="800" height="280" fill="url(#ssky-v108)"/>
+    <circle cx="596" cy="196" r="155" fill="url(#ssun-v108)"/>
+    <circle cx="596" cy="196" r="45" fill="#FFE5B2" opacity=".45"/>
+    <g filter="url(#sflutter-v108)" opacity=".7">
+      <path d="M761 278 785 144 800 155 800 282Z" fill="#2A2B31"/>
+      <path d="M660 280 681 170 700 176 691 281Z" fill="#333038"/>
+      <path d="M86 281 107 156 128 163 111 283Z" fill="#2D2B31"/>
+      <path d="M-20 280 9 148 38 152 16 282Z" fill="#292A30"/>
+      <path d="M342 274 353 200 365 202 358 277Z" fill="#463F40" opacity=".65"/>
+    </g>
+    <g fill="#4A3C3C" opacity=".8">
+      <path d="M0 247c59-39 116-40 173-11 46-37 109-32 157 3 58-39 113-35 162 2 70-49 156-45 224 6l25 29H0Z"/>
+    </g>
+    <g filter="url(#sflutter-v108)" fill="#343036" opacity=".82">
+      <path d="M0 283 31 181 52 171 68 189 84 160 106 181 129 143 152 177 172 158 195 188 215 170 244 194 265 168 287 192 310 173 334 203 362 180 386 207 410 175 433 198 454 168 480 192 501 159 526 190 548 171 573 200 598 177 625 203 652 186 679 209 706 188 738 211 767 195 800 221V284Z"/>
+    </g>
+    <g opacity=".42" fill="#FFE1AD">
+      <polygon points="48,283 71,186 87,195 68,283"/>
+      <polygon points="212,281 229,188 242,191 228,282"/>
+      <polygon points="558,284 577,181 588,184 573,284"/>
+      <polygon points="720,286 731,193 745,199 739,286"/>
+    </g>
+    <rect y="258" width="800" height="192" fill="url(#sroad-v108)"/>
+    <path d="M0 292c167-10 290 7 428 1 155-7 257-14 372-3" fill="none" stroke="#B8B5AC" stroke-width="4" stroke-dasharray="88 34 40 32" opacity=".47"/>
+    <g filter="url(#sflutter-v108)">
+      <path d="M0 300C196 287 573 307 800 291" fill="none" stroke="#C6B6A0" stroke-width="9" opacity=".7"/>
+      <path d="M0 330C209 316 569 338 800 320" fill="none" stroke="#A6998B" stroke-width="6" opacity=".6"/>
+    </g>
+    <g fill="#8D847C" opacity=".7">
+      <rect x="18" y="292" width="12" height="91" rx="3" transform="skewX(-8)"/>
+      <rect x="138" y="291" width="6" height="72" rx="2" transform="skewX(-8)"/>
+      <rect x="470" y="294" width="7" height="73" rx="2" transform="skewX(-8)"/>
+      <rect x="717" y="295" width="13" height="94" rx="3" transform="skewX(-8)"/>
+    </g>
+    <g opacity=".37" fill="#FFE2AD">
+      <ellipse cx="596" cy="308" rx="122" ry="10"/>
+      <ellipse cx="596" cy="337" rx="145" ry="8"/>
+      <ellipse cx="596" cy="373" rx="168" ry="11"/>
+    </g>
+    <g opacity=".4" fill="#161C20">
+      <path d="M0 450V397c127-20 248-13 360 0 124 14 287 1 440-15v68Z"/>
+    </g>
+    <rect width="800" height="450" fill="#F2B36D" opacity=".06"/>
+  </svg></div>
+    <div class="video-tint"></div>
+    
+    <div class="tile-top">
+      <span class="tile-label">
+        <span class="status-pip"></span>
+        <span class="channel-no">CH04</span><span>右侧</span>
+      </span>
+      <span class="tile-quality">720P</span>
+    </div>
+    
+  </div>
+          </div>
+          <div class="transport-card">
+            <div class="transport-row">
+              <button class="transport-btn primary" type="button"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.8" y="5.2" width="3.7" height="13.6" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5.2" width="3.7" height="13.6" rx="1" fill="currentColor" stroke="none"/></svg>暂停</button>
+              <button class="transport-btn icon-only" type="button" aria-label="停止"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.3" fill="currentColor" stroke="none"/></svg></button>
+              <button class="transport-btn icon-only" type="button" aria-label="上一组"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 5.5v13"/><path d="M18.5 6.1v11.8L8.7 12z" fill="currentColor" stroke="none"/></svg></button>
+              <button class="transport-btn icon-only" type="button" aria-label="下一组"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 5.5v13"/><path d="M5.5 6.1v11.8L15.3 12z" fill="currentColor" stroke="none"/></svg></button>
+              <span class="transport-time">14:06:32 <span class="total">/ 10:00</span></span>
+              <span class="select transport-speed" style="margin-left: 4px">1.0× <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+              <div class="transport-spacer"></div>
+              <button class="transport-btn" type="button"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7.6h2.9l1.3-2h6.8l1.3 2h3.3A1.7 1.6 0 0 1 21.5 9v9.4a1.7 1.6 0 0 1-1.7 1.6H4.2a1.7 1.6 0 0 1-1.7-1.6V9.2a1.7 1.6 0 0 1 1.7-1.6Z"/><circle cx="12" cy="13.3" r="3.5"/></svg>抓图</button>
+              <div class="volume-control">
+                <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.4h3.7l4.5-3.8v12.8l-4.5-3.8H3.5z"/><path d="M15.1 9.1a4.1 4.1 0 0 1 0 5.8M17.8 6.5a7.7 7.7 0 0 1 0 11"/></svg>
+                <span class="volume-track"></span>
+              </div>
+              <span class="transport-sep"></span>
+              <span class="select transport-select" style="height: 31px; background: var(--stage-control); border-color: var(--stage-border); color: var(--stage-text)"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>4 分格 <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+              <button class="transport-btn icon-only" type="button" aria-label="全屏"><svg class="icon " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5H4A.5.5 0 0 0 3.5 4v4.5M15.5 3.5H20a.5.5 0 0 1 .5.5v4.5M20.5 15.5V20a.5.5 0 0 1-.5.5h-4.5M8.5 20.5H4a.5.5 0 0 1-.5-.5v-4.5"/></svg></button>
+            </div>
+            <div class="timeline">
+              <span class="timeline-track"></span>
+              <span class="timeline-buffer"></span>
+              <span class="timeline-progress"></span>
+              <span class="timeline-event warning" style="left:22%"></span><span class="timeline-event danger" style="left:38%"></span><span class="timeline-event warning" style="left:55%"></span><span class="timeline-event warning" style="left:72%"></span><span class="timeline-event danger" style="left:88%"></span>
+              <span class="timeline-tooltip">14:06:32</span>
+              <span class="timeline-handle"></span>
+            </div>
+            <div class="timeline-labels">
+              <span>14:02:00</span>
+              <span class="buffer-label">已缓冲 72%</span>
+              <span>14:12:00</span>
+            </div>
+          </div>
+          <div class="sensors-strip">
+            <span class="sensors-title"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.2h4.2l2.4-6.2 4.3 12.1 2.5-5.9H21"/></svg>传感器与 IO</span>
+            <div class="sensor-values">
+              <span class="sensor-chip">速度 <b>42 km/h</b></span>
+              <span class="sensor-chip">电压 <b>12.4 V</b></span>
+              <span class="sensor-chip">转速 <b>1860 rpm</b></span>
+              <span class="sensor-chip">IO <b>1 / 4</b></span>
+            </div>
+            <span class="sensors-expand">展开 <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+          </div>
+        </section>
+        <aside class="context-panel">
+          <div class="context-tabs">
+            <span class="context-tab active"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 5.4-2.2 6.2 2.4 5.4-2.2v13.9l-5.4 2.2-6.2-2.4-5.4 2.2z"/><path d="M8.9 3.8v13.9M15.1 6.2v13.9"/></svg>轨迹地图<span class="tab-count">4</span></span>
+            <span class="context-tab"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.2"/><path d="m15.5 10.2 5.5-3.1v9.8l-5.5-3.1z"/></svg>通道<span class="tab-count">4</span></span>
+            <span class="icon-btn sm"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M16.5 7H20M4 17h2.5M11 17h9"/><circle cx="14.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/></svg></span>
+          </div>
+          <div class="map-wrap">
+            
+  <svg viewBox="0 0 356 386" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="map-blur-map104" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3.2"/>
+      </filter>
+      <filter id="route-glow-map104" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="4.4"/>
+      </filter>
+      <linearGradient id="map-fade-map104" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#050C12" stop-opacity=".12"/>
+        <stop offset=".2" stop-color="#050C12" stop-opacity="0"/>
+        <stop offset=".8" stop-color="#050C12" stop-opacity="0"/>
+        <stop offset="1" stop-color="#050C12" stop-opacity=".16"/>
+      </linearGradient>
+    </defs>
+    <rect width="356" height="386" fill="#08131B"/>
+    <!-- Water and park -->
+    <path d="M286-20c-23 48-21 82-47 122-19 28-51 47-54 92-3 42 21 69 19 104-2 31-28 54-41 88h193V-20Z" fill="#0A202C"/>
+    <path d="M286-20c-23 48-21 82-47 122" fill="none" stroke="#12303E" stroke-width="18" opacity=".45"/>
+    <path d="M-15 109c33-16 62-18 94-8 31 9 39 31 25 57-13 25-40 34-64 30-28-4-56-20-73-41Z" fill="#0D241F"/>
+    <path d="M29 129c25-9 48-7 65 7M18 148c22-2 44 0 63 10M33 167c15-3 29-2 44 4" fill="none" stroke="#1B3B32" stroke-width="2" opacity=".8"/>
+    <g fill="#1B3A31" opacity=".85">
+      <circle cx="44" cy="126" r="4"/><circle cx="70" cy="120" r="3"/><circle cx="88" cy="134" r="4"/>
+      <circle cx="63" cy="143" r="3"/><circle cx="39" cy="153" r="3"/><circle cx="80" cy="160" r="3"/>
+    </g>
+    <!-- City blocks -->
+    <g fill="#0D1B25" stroke="#102632" stroke-width="1">
+      <path d="M120 20h82l18 38-35 25-70-12-17-29Z"/>
+      <path d="M225 24h58v61l-61-8-12-30Z"/>
+      <path d="M30 22h62l17 30-14 28-72 8-13-37Z"/>
+      <path d="M168 102l51-9 16 32-17 34-61 1-8-29Z"/>
+      <path d="M239 128l42-21 17 39-26 26-47-3Z"/>
+      <path d="M119 188l39-20 19 31-8 43-54 9-14-36Z"/>
+      <path d="M186 198l38-12 19 29-8 36-40 7-17-29Z"/>
+      <path d="M72 214l42-11 14 35-7 35-50 16-18-39Z"/>
+      <path d="M33 273l39-18 20 38-5 43-52 13-18-39Z"/>
+      <path d="M106 284l43-8 9 44-8 36-45-3-12-37Z"/>
+      <path d="M222 249l29-18 20 33-13 31-40 6Z"/>
+      <path d="M246 300l33-6 7 52-35 19-17-35Z"/>
+      <path d="M157 331l42-8 16 48-72 11-10-31Z"/>
+    </g>
+    <g fill="#132631" opacity=".6">
+      <rect x="143" y="39" width="18" height="10" rx="2"/>
+      <rect x="170" y="52" width="20" height="14" rx="2"/>
+      <rect x="240" y="44" width="27" height="17" rx="2"/>
+      <rect x="90" y="47" width="20" height="15" rx="2"/>
+      <rect x="189" y="141" width="18" height="14" rx="2"/>
+      <rect x="142" y="215" width="15" height="21" rx="2"/>
+      <rect x="88" y="250" width="22" height="15" rx="2"/>
+      <rect x="119" y="311" width="20" height="16" rx="2"/>
+    </g>
+    <!-- Minor roads -->
+    <g fill="none" stroke="#152B38" stroke-linecap="round">
+      <path d="M90 7c-10 49 15 87 13 128 0 44-39 69-41 115-2 45 22 79 12 134" stroke-width="8"/>
+      <path d="M171 3c6 39-8 68 1 103 12 45 25 68 16 112-6 29-31 48-24 88 7 39 23 64 17 97" stroke-width="8"/>
+      <path d="M7 202c59-9 111-20 160-36 54-18 103-38 158-57" stroke-width="7"/>
+      <path d="M10 255c57 10 105 15 155 7 57-9 104-30 166-29" stroke-width="7"/>
+      <path d="M122 281c41 16 89 27 164 15 38-5 45-1 69 10" stroke-width="6"/>
+      <path d="M214 14c15 36 20 67 13 102" stroke-width="6"/>
+    </g>
+    <!-- Primary roads -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M-25 323c74-52 123-55 195-115 54-46 77-86 121-132 34-37 73-54 96-94" stroke="#1A303F" stroke-width="22"/>
+      <path d="M-25 323c74-52 123-55 195-115 54-46 77-86 121-132 34-37 73-54 96-94" stroke="#304A5C" stroke-width="1.3" stroke-dasharray="5 8" opacity=".68"/>
+      <path d="M-18 165c65 18 115 15 178 0 70-16 111-39 206-40" stroke="#1A303F" stroke-width="17"/>
+      <path d="M-18 165c65 18 115 15 178 0 70-16 111-39 206-40" stroke="#304A5C" stroke-width="1.1" opacity=".55"/>
+    </g>
+    <!-- Map labels -->
+    <g fill="#5B7A89" font-family="Microsoft YaHei UI, sans-serif" font-size="8.5" opacity=".75">
+      <text x="20" y="139" transform="rotate(-7 20 139)">人民公园</text>
+      <text x="234" y="67">建设路</text>
+      <text x="52" y="202" transform="rotate(-16 52 202)">中山路</text>
+      <text x="224" y="206" transform="rotate(-52 224 206)">滨河大道</text>
+      <text x="148" y="319" transform="rotate(11 148 319)">解放南路</text>
+      <text x="289" y="278" transform="rotate(72 289 278)">东湖</text>
+    </g>
+    <!-- Played route -->
+    <path d="M57 327c29-23 52-36 84-53 34-18 44-46 66-71 21-24 38-34 58-53 20-18 26-38 45-63" fill="none" stroke="#6caeff" stroke-width="13" opacity=".22" filter="url(#route-glow-map104)" stroke-linecap="round"/>
+    <path d="M57 327c29-23 52-36 84-53 34-18 44-46 66-71 21-24 38-34 58-53 20-18 26-38 45-63" fill="none" stroke="#6caeff" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M57 327c29-23 52-36 84-53 34-18 44-46 66-71 21-24 38-34 58-53 20-18 26-38 45-63" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity=".5" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <!-- Remaining route -->
+    <path d="M310 87c12-17 22-36 35-55" fill="none" stroke="#A9C1D2" stroke-width="2" stroke-dasharray="3 6" opacity=".42" stroke-linecap="round"/>
+    <!-- Start marker -->
+    <circle cx="57" cy="327" r="13" fill="#0A1B20" opacity=".6"/>
+    <circle cx="57" cy="327" r="8.5" fill="#39C98D" stroke="#D8FFF0" stroke-width="2.2"/>
+    <circle cx="57" cy="327" r="2.6" fill="#063125"/>
+    <!-- Alarm marker -->
+    <g transform="translate(181 226)">
+      <circle r="13" fill="#F2B25A" opacity=".12"/>
+      <circle r="8" fill="#0A151C" opacity=".55"/>
+      <path d="M0-6.5 6.5 5.2H-6.5Z" fill="#F4B45B" stroke="#FFF0D7" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M0-2.3v3.6" stroke="#3D2608" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cy="3.4" r="0.85" fill="#3D2608"/>
+    </g>
+    <!-- End marker -->
+    <circle cx="310" cy="87" r="13" fill="#0B141B" opacity=".55"/>
+    <circle cx="310" cy="87" r="7.5" fill="#F17C80" stroke="#FFE1E1" stroke-width="2.2"/>
+    <circle cx="310" cy="87" r="2.3" fill="#3A0B0E"/>
+    <!-- Other vehicles / POI dots -->
+    <g fill="#8AA6B7" opacity=".6">
+      <circle cx="123" cy="269" r="2.2"/>
+      <circle cx="267" cy="186" r="2"/>
+      <circle cx="212" cy="127" r="2.2"/>
+      <circle cx="100" cy="96" r="2.2"/>
+    </g>
+    <rect width="356" height="386" fill="url(#map-fade-map104)"/>
+  </svg>
+            <span class="map-chip top-left"><span class="dot accent"></span>轨迹回放</span>
+            <span class="map-chip top-right">高德地图 <svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></svg></span>
+            <div class="map-north">N</div>
+            <span class="map-chip bottom-left">
+              <span class="legend-item"><span class="legend-dot start"></span>起点</span>
+              <span class="legend-item"><span class="legend-dot played"></span>已播放</span>
+              <span class="legend-item"><span class="legend-dot alarm"></span>报警</span>
+            </span>
+            <span class="map-chip bottom-right"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M16.5 7H20M4 17h2.5M11 17h9"/><circle cx="14.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/></svg>地图设置</span>
+          </div>
+          <div class="events">
+            <div class="events-head"><h3>关键事件</h3><span class="count">3 条记录</span></div>
+            <div class="events-list">
+              <div class="event-row">
+                <span class="event-time">14:05:18</span>
+                <span class="event-icon warning"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.2 2.7 17.5A1.7 1.7 0 0 0 4.2 20h15.6a1.7 1.7 0 0 0 1.5-2.5L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+                <div class="event-copy">
+                  <div class="event-title">急刹报警</div>
+                  <div class="event-meta">速度 58 → 21 km/h · 0.9 g</div>
+                </div>
+              </div>
+              <div class="event-row">
+                <span class="event-time">14:06:08</span>
+                <span class="event-icon danger"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v5.7"/><circle cx="12" cy="16.5" r=".9" fill="currentColor" stroke="none"/></svg></span>
+                <div class="event-copy">
+                  <div class="event-title">碰撞报警</div>
+                  <div class="event-meta">纵向加速度 1.42 g · 持续 0.4 s</div>
+                </div>
+              </div>
+              <div class="event-row">
+                <span class="event-time">14:07:46</span>
+                <span class="event-icon accent"><svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.3-5.2 6.3-11A6.3 6.3 0 0 0 5.7 10c0 5.8 6.3 11 6.3 11Z"/><circle cx="12" cy="10" r="2.1"/></svg></span>
+                <div class="event-copy">
+                  <div class="event-title">进入限速区</div>
+                  <div class="event-meta">限速 60 km/h · 当前 72 km/h</div>
+                </div>
+              </div>
+            </div>
+            <div class="events-foot">
+              <span>点击事件可定位到录像时刻</span>
+              <span class="text-btn">查看全部 <svg class="icon " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    
+  <footer class="statusbar">
+    <div class="status-left"><span class="status-item"><span class="dot success"></span>同步回放中 · 4 通道</span><span class="status-sep"></span><span class="status-item">2026-12-29 14:02 – 14:12</span><span class="status-sep"></span><span class="status-item">主时钟 1.0×</span></div>
+    <div class="status-right"><span class="status-item">磁盘 I/O 12.6 MB/s</span><span class="status-sep"></span><span class="status-item">FFmpeg 已就绪</span><span class="status-sep"></span><span class="status-item"><svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5 6.1v5.1c0 4.1 2.7 7.6 7 9.6 4.3-2 7-5.5 7-9.6V6.1z"/><path d="m8.9 11.9 2.1 2.1 4.1-4.2"/></svg>管理员模式</span></div>
+  </footer>
+  </div>
+  <script>
+    (() => {
+      const requested = new URLSearchParams(location.search).get("view");
+      const views = ["live", "query", "player"];
+      const view = views.includes(requested) ? requested : "live";
+      document.querySelectorAll(".screen").forEach((screen) => {
+        screen.hidden = screen.dataset.view !== view;
+      });
+    })();
+  </script>
+</body>
+</html>

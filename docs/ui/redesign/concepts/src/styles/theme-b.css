@@ -1,0 +1,178 @@
+:root {
+  --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --bg: #060c12;
+  --appbar-bg: #071019;
+  --sidebar-bg: #08131c;
+  --workspace-bar-bg: #071019;
+  --toolbar-bg: #08131c;
+  --footer-bg: #071019;
+  --selection-bar-bg: #0a1822;
+
+  --surface: #0c1a24;
+  --surface-2: #112430;
+  --surface-3: #162d3a;
+  --input-bg: #08131c;
+  --seg-bg: #08131c;
+  --table-head-bg: rgba(255, 255, 255, 0.025);
+  --row-selected-bg: rgba(70, 213, 195, 0.085);
+  --border: rgba(149, 211, 207, 0.11);
+  --border-strong: rgba(149, 211, 207, 0.19);
+  --border-soft: rgba(149, 211, 207, 0.065);
+
+  --text-1: #e9f4f3;
+  --text-2: #9fb7ba;
+  --text-3: #6d878e;
+
+  --accent: #46d5c3;
+  --accent-hover: #65e3d3;
+  --accent-soft: rgba(70, 213, 195, 0.13);
+  --accent-border: rgba(70, 213, 195, 0.3);
+  --text-on-accent: #05201e;
+  --accent-shadow: 0 6px 20px rgba(70, 213, 195, 0.16);
+  --success: #58d8a3;
+  --success-soft: rgba(88, 216, 163, 0.12);
+  --warning: #f1b55f;
+  --warning-soft: rgba(241, 181, 95, 0.13);
+  --danger: #ff8188;
+  --danger-soft: rgba(255, 129, 136, 0.13);
+
+  --chip-bg: rgba(255, 255, 255, 0.03);
+  --button-bg: rgba(255, 255, 255, 0.045);
+  --brand-radius: 10px;
+  --brand-shadow: 0 7px 20px rgba(4, 28, 28, 0.5);
+  --chip-radius: 999px;
+  --btn-radius: 999px;
+  --icon-btn-radius: 50%;
+  --field-radius: 9px;
+  --segment-radius: 999px;
+  --seg-active-bg: rgba(70, 213, 195, 0.17);
+  --seg-active-fg: #d2fff8;
+  --seg-active-shadow: none;
+
+  --nav-fg: #91aaad;
+  --nav-active-color: #dcfffa;
+  --nav-active-bg: rgba(70, 213, 195, 0.145);
+  --nav-indicator: transparent;
+  --nav-group-bg: rgba(255, 255, 255, 0.035);
+
+  --item-selected-bg: linear-gradient(135deg, rgba(70, 213, 195, 0.17), rgba(70, 213, 195, 0.055));
+  --item-selected-border: rgba(70, 213, 195, 0.26);
+  --item-selected-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.14);
+  --cal-selected-shadow: 0 6px 14px rgba(70, 213, 195, 0.22);
+
+  --video-border: rgba(255, 255, 255, 0.085);
+  --video-radius: 9px;
+  --stage-bg: #040b11;
+  --stage-surface: #09151d;
+  --stage-control: #11232d;
+  --stage-border: rgba(163, 225, 220, 0.1);
+  --stage-text: #eef9f8;
+  --stage-muted: #87a4a7;
+  --stage-accent: #46d5c3;
+  --stage-on-accent: #04201d;
+  --stage-accent-soft: rgba(70, 213, 195, 0.23);
+  --stage-warning: #f1b55f;
+  --stage-danger: #ff858c;
+  --stage-chip-radius: 10px;
+  --stage-radius: 14px;
+  --stage-shadow: none;
+
+  --ch-1: #52d7c7;
+  --ch-2: #58d8a3;
+  --ch-3: #f1b55f;
+  --ch-4: #a99cff;
+  --map-accent: #46d5c3;
+}
+
+/* B gives navigation the feel of a compact segmented capsule. */
+.appbar {
+  background:
+    radial-gradient(620px 130px at 38% 0%, rgba(70, 213, 195, 0.09), transparent 72%),
+    linear-gradient(180deg, #08131c 0%, #071019 100%);
+}
+
+.primary-nav {
+  align-self: center;
+  height: 38px;
+  margin-left: 26px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--nav-group-bg);
+}
+
+.nav-item {
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+}
+
+.nav-item::after {
+  display: none;
+}
+
+.nav-item.active {
+  background: var(--nav-active-bg);
+}
+
+.btn {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.btn-sm {
+  padding-right: 11px;
+  padding-left: 11px;
+}
+
+.icon-btn.sm {
+  border-radius: 50%;
+}
+
+.select {
+  padding-left: 12px;
+  border-radius: 999px;
+}
+
+.segmented button.active {
+  box-shadow: 0 0 0 1px rgba(70, 213, 195, 0.13) inset;
+}
+
+.search-field {
+  border-radius: 10px;
+}
+
+.device-icon {
+  border-radius: 9px;
+}
+
+.search-row .icon-btn {
+  border-radius: 50%;
+}
+
+.rail-tip {
+  border-color: rgba(70, 213, 195, 0.13);
+  background: linear-gradient(135deg, rgba(70, 213, 195, 0.085), rgba(70, 213, 195, 0.025));
+}
+
+.tile-label,
+.tile-quality {
+  border-radius: 8px;
+}
+
+.tile-action {
+  border-radius: 9px;
+}
+
+.cal-day {
+  border-radius: 9px;
+}
